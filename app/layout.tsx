@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AlloProf : professeurs de maison au Bénin",
+    default: "AlloProf : professeurs de maison",
     template: "%s · AlloProf",
   },
   description:
-    "Décrivez votre besoin, nous trouvons le professeur de maison qu'il vous faut à Cotonou, Abomey-Calavi, Porto-Novo et Parakou.",
+    "Décrivez votre besoin, nous trouvons le professeur de maison qu'il vous faut, et vous suivez chaque cours avec un code de présence.",
 };
 
 export const viewport: Viewport = {

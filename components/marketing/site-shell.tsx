@@ -40,7 +40,7 @@ function SiteFooter() {
         <div className="grid content-start gap-3">
           <Logo />
           <p className="max-w-sm text-sm text-muted-foreground">
-            Des professeurs de maison au Bénin, pour vos enfants ou pour vous-même, et un suivi de chaque cours.
+            Des professeurs de maison pour vos enfants ou pour vous-même, et un suivi de chaque cours.
           </p>
         </div>
         <nav aria-label="Plateforme" className="grid content-start gap-2 text-sm">
@@ -63,7 +63,11 @@ function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
-          © AlloProf. Photos d&apos;illustration.
+          © AlloProf. Photos d&apos;illustration :{" "}
+          <Link href="/credits" className="underline underline-offset-2 hover:text-foreground">
+            crédits
+          </Link>
+          .
         </p>
       </div>
     </footer>

@@ -293,7 +293,7 @@ export function NouvelleDemandeForm() {
           </div>
           <FormField
             label="Quartier (facultatif)"
-            placeholder="Ex : Fidjrossè, Akpakpa..."
+            placeholder="Ex : centre-ville, près de la gare..."
             error={errors.quartier?.message}
             {...form.register("quartier")}
           />
@@ -393,7 +393,7 @@ export function NouvelleDemandeForm() {
             <Textarea
               id="caracteristiquesProf"
               rows={2}
-              placeholder="Ex : une femme, expérience du BEPC..."
+              placeholder="Ex : une femme, expérience du brevet ou du bac..."
               aria-invalid={errors.caracteristiquesProf ? true : undefined}
               aria-describedby={errors.caracteristiquesProf ? "caracteristiquesProf-error" : undefined}
               {...form.register("caracteristiquesProf")}

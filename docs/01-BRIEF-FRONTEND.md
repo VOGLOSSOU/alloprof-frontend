@@ -79,6 +79,7 @@ app/
   (public)/
     page.tsx                      accueil
     a-propos/page.tsx             page À propos
+    credits/page.tsx              crédits des photos
     connexion/page.tsx
     inscription/page.tsx
     invitation/page.tsx           ?token=  (activation prof)

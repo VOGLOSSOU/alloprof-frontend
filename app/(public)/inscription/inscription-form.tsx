@@ -112,7 +112,7 @@ export function InscriptionForm() {
         type="tel"
         autoComplete="tel"
         inputMode="tel"
-        placeholder="+229 01 97 00 00 00"
+        placeholder="+33 6 12 34 56 78"
         error={errors.telephone?.message}
         {...form.register("telephone")}
       />

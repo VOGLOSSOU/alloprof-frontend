@@ -16,10 +16,9 @@ import {
 } from "lucide-react";
 import { Symbole } from "@/components/logo";
 import { CtaFinal, SiteShell } from "@/components/marketing/site-shell";
-import { VillesCouvertes } from "@/components/marketing/villes-couvertes";
 import { Button } from "@/components/ui/button";
-import heroEtude from "@/public/images/hero-etude.jpg";
-import professeurClasse from "@/public/images/professeur-classe.jpg";
+import classePrimaire from "@/public/images/classe-primaire.jpg";
+import heroDevoirs from "@/public/images/hero-devoirs.jpg";
 
 const ENGAGEMENTS = [
   {
@@ -35,7 +34,7 @@ const ENGAGEMENTS = [
   {
     icon: BanknoteIcon,
     titre: "Un paiement simple",
-    texte: "Mobile Money, espèces ou virement, avec un suivi dans votre espace.",
+    texte: "Plusieurs moyens de paiement, avec un suivi dans votre espace.",
   },
 ];
 
@@ -67,7 +66,7 @@ const PUBLICS = [
   {
     icon: GraduationCapIcon,
     titre: "Pour votre enfant",
-    texte: "Du CI à la Terminale : soutien régulier, préparation d'un examen ou reprise d'une matière difficile.",
+    texte: "Du primaire au lycée : soutien régulier, préparation d'un examen ou reprise d'une matière difficile.",
   },
   {
     icon: UserRoundIcon,
@@ -100,7 +99,7 @@ export default function AccueilPage() {
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-ambre/20 px-3 py-1 text-sm font-medium">
             <span className="size-2 rounded-full bg-ambre" aria-hidden="true" />
-            Professeurs de maison au Bénin
+            Professeurs de maison, où que vous soyez
           </p>
           <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
             Le bon professeur de maison,{" "}
@@ -121,17 +120,13 @@ export default function AccueilPage() {
               <Link href="/connexion">Se connecter</Link>
             </Button>
           </div>
-          <div className="mt-8 grid gap-2">
-            <p className="text-sm font-medium text-muted-foreground">Villes couvertes</p>
-            <VillesCouvertes />
-          </div>
         </div>
 
         <div className="relative pb-10 lg:pb-0">
           <div className="absolute -top-3 -right-3 hidden size-40 rounded-3xl bg-ambre sm:block" aria-hidden="true" />
           <Image
-            src={heroEtude}
-            alt="Un groupe d'élèves penchés sur un cahier, guidés par un adulte"
+            src={heroDevoirs}
+            alt="Une fillette fait ses devoirs à une table, près d'une fenêtre"
             placeholder="blur"
             loading="eager"
             fetchPriority="high"
@@ -245,8 +240,8 @@ export default function AccueilPage() {
       {/* À propos (court) */}
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:py-24">
         <Image
-          src={professeurClasse}
-          alt="Un enseignant penché sur le cahier d'un élève, dans une salle de classe"
+          src={classePrimaire}
+          alt="Des élèves travaillent à leurs tables dans une classe d'école primaire"
           placeholder="blur"
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="aspect-[3/2] w-full rounded-3xl object-cover"

@@ -96,12 +96,16 @@ Cliquer sur une notification la marque comme lue (`POST /notifications/:id/lire`
   1. « Décrivez votre besoin » ;
   2. « Nous trouvons le professeur » ;
   3. « Suivez chaque cours avec un code de présence ».
-- Afficher les villes couvertes (`GET /referentiels`) et deux boutons : « Trouver un professeur » (vers `/inscription`) et « Se connecter ».
+- Deux boutons : « Trouver un professeur » (vers `/inscription`) et « Se connecter ».
+- Couverture mondiale : ne citer aucun pays ni aucune ville dans les textes.
 - Rendu serveur pour le référencement.
 - Photos dans `public/images/` : provenance et limites dans `identite-visuelle/CREDITS-PHOTOS.md`.
 
 ### `/a-propos`
-- Page vitrine liée depuis la section « À propos » de l'accueil : présentation, façon de travailler, villes couvertes, questions fréquentes.
+- Page vitrine liée depuis la section « À propos » de l'accueil : présentation, façon de travailler, intervention à domicile, questions fréquentes.
+
+### `/credits`
+- Crédits des photos (auteur, source, licence), lié depuis le pied de page. Obligatoire pour les photos sous licence CC BY et CC BY-SA.
 - Rendu serveur. Ne publier que des faits vérifiés : pas de chiffres, d'avis ou d'équipe inventés.
 
 ### `/inscription`
@@ -150,7 +154,7 @@ Les référentiels viennent de `GET /referentiels`. Le formulaire peut être en 
    - `description` (zone de texte, au moins 10 caractères, placeholder « Ex : mon fils est en 3e, il a des difficultés en maths, surtout en géométrie ») ;
    - jours souhaités (puces Lun à Dim) ;
    - budget mensuel en FCFA (optionnel) ;
-   - attentes sur le prof (optionnel, ex. « une femme », « expérience du BEPC »).
+   - attentes sur le prof (optionnel, ex. « une femme », « expérience du brevet ou du bac »).
 5. **Récapitulatif**, puis « Envoyer ma demande » : `POST /client/demandes`, puis redirection vers le détail avec le toast « Demande envoyée, nous vous recontactons rapidement ».
 
 ### `/client/demandes` — Liste

@@ -3,14 +3,13 @@ import Image from "next/image";
 import { ChevronDownIcon, ClipboardCheckIcon, KeyRoundIcon, UsersRoundIcon, WalletCardsIcon } from "lucide-react";
 import { Symbole } from "@/components/logo";
 import { CtaFinal, SiteShell } from "@/components/marketing/site-shell";
-import { VillesCouvertes } from "@/components/marketing/villes-couvertes";
-import elevesLecture from "@/public/images/eleves-lecture.jpg";
-import elevesSourire from "@/public/images/eleves-sourire.jpg";
+import eleveEcriture from "@/public/images/eleve-ecriture.jpg";
+import lyceensTableau from "@/public/images/lyceens-tableau.jpg";
 
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "AlloProf cherche pour vous un professeur de maison au Bénin et vous permet de suivre chaque cours avec un code de présence.",
+    "AlloProf cherche pour vous un professeur de maison et vous permet de suivre chaque cours avec un code de présence.",
 };
 
 const PRINCIPES = [
@@ -35,7 +34,7 @@ const PRINCIPES = [
   {
     icon: WalletCardsIcon,
     titre: "Un paiement adapté",
-    texte: "Mobile Money, espèces ou virement. Chaque paiement est enregistré par notre équipe et visible dans votre espace.",
+    texte: "Plusieurs moyens de paiement possibles. Chaque paiement est enregistré par notre équipe et visible dans votre espace.",
   },
 ];
 
@@ -53,7 +52,7 @@ const QUESTIONS = [
   {
     question: "Comment se passe le paiement ?",
     reponse:
-      "Le paiement ne passe pas par le site : vous réglez AlloProf par Mobile Money, en espèces ou par virement. Le paiement est ensuite enregistré et vous le retrouvez dans votre espace.",
+      "Le paiement ne passe pas par le site : vous réglez AlloProf directement, selon les moyens convenus avec notre équipe. Le paiement est ensuite enregistré et vous le retrouvez dans votre espace.",
   },
   {
     question: "Que se passe-t-il si le cours n'est pas validé ?",
@@ -79,18 +78,18 @@ export default function AProposPage() {
             Trouver un professeur de maison ne devrait pas être un parcours du combattant.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            AlloProf met en relation les familles et les adultes du Bénin avec des professeurs de maison. Vous nous
+            AlloProf met en relation les familles et les adultes avec des professeurs de maison. Vous nous
             dites ce qu&apos;il vous faut, nous cherchons, et vous gardez un œil sur chaque cours.
           </p>
         </div>
         <Image
-          src={elevesLecture}
-          alt="Deux élèves en uniforme lisent ensemble un livre"
+          src={eleveEcriture}
+          alt="Une élève écrit dans son cahier, penchée sur sa table"
           placeholder="blur"
           loading="eager"
           fetchPriority="high"
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="aspect-[4/3] w-full rounded-3xl object-cover object-top"
+          className="aspect-[4/3] w-full rounded-3xl object-cover"
         />
       </section>
 
@@ -118,18 +117,18 @@ export default function AProposPage() {
 
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.2fr] lg:gap-16 lg:py-24">
         <Image
-          src={elevesSourire}
-          alt="Deux élèves souriants en uniforme"
+          src={lyceensTableau}
+          alt="Des lycéens, vus de dos, travaillent ensemble au tableau"
           placeholder="blur"
           sizes="(min-width: 1024px) 45vw, 100vw"
           className="aspect-[4/3] w-full rounded-3xl object-cover"
         />
         <div>
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Où nous intervenons</h2>
-          <p className="mt-4 mb-6 text-lg text-muted-foreground">
-            Les professeurs se déplacent chez vous. Dans votre demande, vous indiquez votre ville et votre quartier.
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Chez vous, où que vous soyez</h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Les professeurs se déplacent à votre domicile. Dans votre demande, vous indiquez où vous habitez, et
+            notre équipe cherche un professeur près de chez vous.
           </p>
-          <VillesCouvertes />
         </div>
       </section>
 

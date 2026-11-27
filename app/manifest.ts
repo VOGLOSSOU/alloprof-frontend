@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "AlloProf",
     short_name: "AlloProf",
-    description: "Des professeurs de maison au Bénin, et un suivi de chaque cours.",
+    description: "Des professeurs de maison, et un suivi de chaque cours.",
     start_url: "/",
     display: "standalone",
     background_color: "#FAF8F3",
