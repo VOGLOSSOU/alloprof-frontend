@@ -36,6 +36,15 @@ export function formatCreneau(creneau: Pick<Creneau, "jourSemaine" | "heureDebut
   return `${JOURS_SEMAINE[creneau.jourSemaine]} ${formatHeure(creneau.heureDebut)} - ${formatHeure(creneau.heureFin)}`;
 }
 
+/** 90 → "1 h 30", 120 → "2 h", 45 → "45 min" */
+export function formatDuree(minutes: number | null | undefined) {
+  if (!minutes) return "-";
+  const h = Math.floor(minutes / 60);
+  const m = minutes % 60;
+  if (!h) return `${m} min`;
+  return m ? `${h} h ${String(m).padStart(2, "0")}` : `${h} h`;
+}
+
 /** Créneaux triés par jour puis heure. */
 export function trierCreneaux<T extends Pick<Creneau, "jourSemaine" | "heureDebut">>(creneaux: T[]) {
   return [...creneaux].sort(

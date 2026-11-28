@@ -13,10 +13,19 @@ import {
   XCircleIcon,
 } from "lucide-react";
 import { ApiError } from "@/lib/api";
-import { labelJourSouhaite, STATUT_DEMANDE, TYPE_BENEFICIAIRE, UNITE_TARIF } from "@/lib/labels";
+import {
+  labelJourSouhaite,
+  LIEU_COURS,
+  PLAGE_HORAIRE,
+  SEXE_PROF_SOUHAITE,
+  STATUT_DEMANDE,
+  TYPE_BENEFICIAIRE,
+  UNITE_TARIF,
+} from "@/lib/labels";
 import {
   formatCreneau,
   formatDate,
+  formatDuree,
   formatMontant,
   nomComplet,
   trierCreneaux,
@@ -236,10 +245,11 @@ export function DemandeDetail() {
 
   const details: { label: string; valeur: string }[] = [
     { label: "Pour qui", valeur: TYPE_BENEFICIAIRE[demande.typeBeneficiaire] },
-    { label: "Lieu", valeur: [demande.ville.nom, demande.quartier].filter(Boolean).join(", ") },
+    { label: "Ville", valeur: [demande.ville.nom, demande.quartier].filter(Boolean).join(", ") },
     { label: "Niveau", valeur: demande.niveau.libelle },
     { label: "Matières", valeur: titreDemande(demande) },
     { label: "Votre besoin", valeur: demande.description },
+    { label: "Lieu des cours", valeur: LIEU_COURS[demande.lieuCours] },
     {
       label: "Jours souhaités",
       valeur: demande.joursSouhaites?.length
@@ -247,8 +257,30 @@ export function DemandeDetail() {
         : "Pas de préférence",
     },
     {
+      label: "Heures préférées",
+      valeur: demande.plagesHoraires?.length
+        ? demande.plagesHoraires.map((plage) => PLAGE_HORAIRE[plage]).join(", ")
+        : "Pas de préférence",
+    },
+    {
+      label: "Rythme",
+      valeur:
+        [
+          demande.seancesParSemaine
+            ? `${demande.seancesParSemaine} séance${demande.seancesParSemaine > 1 ? "s" : ""} par semaine`
+            : null,
+          demande.dureeSeanceMinutes ? `${formatDuree(demande.dureeSeanceMinutes)} par séance` : null,
+        ]
+          .filter(Boolean)
+          .join(", ") || "Pas de préférence",
+    },
+    {
       label: "Budget mensuel",
       valeur: demande.budget != null ? formatMontant(demande.budget) : "Non précisé",
+    },
+    {
+      label: "Professeur souhaité",
+      valeur: demande.sexeProfSouhaite ? SEXE_PROF_SOUHAITE[demande.sexeProfSouhaite] : "Peu importe",
     },
     { label: "Attentes sur le professeur", valeur: demande.caracteristiquesProf || "Aucune" },
   ];

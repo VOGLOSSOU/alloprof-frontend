@@ -5,8 +5,12 @@ import type {
   Disponibilite,
   JourSemaine,
   JourSouhaite,
+  LieuCours,
   ModePaiement,
+  PlageHoraire,
   SensPaiement,
+  Sexe,
+  SexeProfSouhaite,
   StatutAssignation,
   StatutCompte,
   StatutDemande,
@@ -93,6 +97,34 @@ export const TYPE_BENEFICIAIRE: Record<TypeBeneficiaire, string> = {
   ENFANT: "Pour mon enfant",
   SOI_MEME: "Pour moi-même",
 };
+
+export const PLAGES_HORAIRES: PlageHoraire[] = ["MATIN", "APRES_MIDI", "SOIR"];
+
+export const PLAGE_HORAIRE: Record<PlageHoraire, string> = {
+  MATIN: "Matin",
+  APRES_MIDI: "Après-midi",
+  SOIR: "Soir",
+};
+
+export const SEXE_PROF_SOUHAITE: Record<SexeProfSouhaite, string> = {
+  INDIFFERENT: "Peu importe",
+  HOMME: "Un homme",
+  FEMME: "Une femme",
+};
+
+export const LIEU_COURS: Record<LieuCours, string> = {
+  DOMICILE: "À domicile",
+  EN_LIGNE: "En ligne",
+  INDIFFERENT: "Peu importe",
+};
+
+export const SEXE: Record<Sexe, string> = {
+  HOMME: "Homme",
+  FEMME: "Femme",
+};
+
+/** Durées proposées pour une séance, en minutes (l'API accepte 30 à 480). */
+export const DUREES_SEANCE = [60, 90, 120, 180];
 
 export const JOURS_SEMAINE: Record<JourSemaine, string> = {
   1: "Lundi",

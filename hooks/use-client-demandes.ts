@@ -6,8 +6,11 @@ import type {
   Creneau,
   Demande,
   JourSouhaite,
+  LieuCours,
   Paginated,
+  PlageHoraire,
   Professeur,
+  SexeProfSouhaite,
   StatutDemande,
   TypeBeneficiaire,
   UserPublic,
@@ -33,6 +36,11 @@ export interface NouvelleDemande {
   quartier: string | null;
   budget: number | null;
   joursSouhaites: JourSouhaite[] | null;
+  plagesHoraires: PlageHoraire[] | null;
+  seancesParSemaine: number | null;
+  dureeSeanceMinutes: number | null;
+  sexeProfSouhaite: SexeProfSouhaite;
+  lieuCours: LieuCours;
   caracteristiquesProf: string | null;
 }
 

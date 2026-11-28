@@ -12,6 +12,10 @@ export type JourSouhaite =
   | "VENDREDI"
   | "SAMEDI"
   | "DIMANCHE";
+export type PlageHoraire = "MATIN" | "APRES_MIDI" | "SOIR";
+export type SexeProfSouhaite = "HOMME" | "FEMME" | "INDIFFERENT";
+export type LieuCours = "DOMICILE" | "EN_LIGNE" | "INDIFFERENT";
+export type Sexe = "HOMME" | "FEMME";
 export type StatutDemande = "EN_ATTENTE" | "EN_RECHERCHE" | "ASSIGNEE" | "ANNULEE" | "REJETEE";
 export type StatutAssignation = "ACTIVE" | "SUSPENDUE" | "TERMINEE";
 export type UniteTarif = "SEANCE" | "HEURE" | "MOIS";
@@ -64,6 +68,7 @@ export interface Client {
 export interface Professeur {
   userId: number;
   bio: string | null;
+  sexe: Sexe | null;
   disponibilite: Disponibilite;
   user?: UserPublic;
 }
@@ -110,6 +115,15 @@ export interface Demande {
   /** Absent pour le prof */
   budget?: Montant | null;
   joursSouhaites: JourSouhaite[] | null;
+  /** null = pas de préférence */
+  plagesHoraires: PlageHoraire[] | null;
+  /** 1 à 7, null = pas de préférence */
+  seancesParSemaine: number | null;
+  /** 30 à 480, null = pas de préférence */
+  dureeSeanceMinutes: number | null;
+  /** Absent pour le prof */
+  sexeProfSouhaite?: SexeProfSouhaite;
+  lieuCours: LieuCours;
   caracteristiquesProf: string | null;
   statut: StatutDemande;
   /** Admin uniquement */

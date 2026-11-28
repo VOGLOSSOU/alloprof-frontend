@@ -15,12 +15,22 @@ import {
   UserIcon,
 } from "lucide-react";
 import { ApiError } from "@/lib/api";
-import { JOURS_SOUHAITES, labelJourSouhaite, TYPE_BENEFICIAIRE } from "@/lib/labels";
-import { formatMontant } from "@/lib/format";
-import type { TypeBeneficiaire } from "@/lib/types";
+import {
+  DUREES_SEANCE,
+  JOURS_SOUHAITES,
+  labelJourSouhaite,
+  LIEU_COURS,
+  PLAGE_HORAIRE,
+  PLAGES_HORAIRES,
+  SEXE_PROF_SOUHAITE,
+  TYPE_BENEFICIAIRE,
+} from "@/lib/labels";
+import { formatDuree, formatMontant } from "@/lib/format";
+import type { LieuCours, SexeProfSouhaite, TypeBeneficiaire } from "@/lib/types";
 import { useReferentiels } from "@/hooks/use-referentiels";
 import { useCreerDemande } from "@/hooks/use-client-demandes";
 import { ChipGroup } from "@/components/chip-group";
+import { ChoiceGroup } from "@/components/choice-group";
 import { FormField } from "@/components/form-field";
 import { ErrorState, ListSkeleton } from "@/components/states";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -42,7 +52,12 @@ const schema = z.object({
     .trim()
     .min(10, "Décrivez votre besoin (10 caractères minimum)")
     .max(5000, "5000 caractères maximum"),
+  lieuCours: z.enum(["DOMICILE", "EN_LIGNE", "INDIFFERENT"]),
   joursSouhaites: z.array(z.enum(JOURS_SOUHAITES)),
+  plagesHoraires: z.array(z.enum(PLAGES_HORAIRES)),
+  seancesParSemaine: z.number().int().min(1).max(7).nullable(),
+  dureeSeanceMinutes: z.number().int().min(30).max(480).nullable(),
+  sexeProfSouhaite: z.enum(["HOMME", "FEMME", "INDIFFERENT"]),
   budget: z
     .string()
     .trim()
@@ -56,7 +71,20 @@ const ETAPES: { titre: string; champs: FieldPath<Values>[] }[] = [
   { titre: "Pour qui ?", champs: ["typeBeneficiaire"] },
   { titre: "Où ?", champs: ["villeId", "quartier"] },
   { titre: "Quoi ?", champs: ["niveauId", "specialiteIds"] },
-  { titre: "Détails", champs: ["description", "joursSouhaites", "budget", "caracteristiquesProf"] },
+  {
+    titre: "Détails",
+    champs: [
+      "description",
+      "lieuCours",
+      "joursSouhaites",
+      "plagesHoraires",
+      "seancesParSemaine",
+      "dureeSeanceMinutes",
+      "budget",
+      "sexeProfSouhaite",
+      "caracteristiquesProf",
+    ],
+  },
   { titre: "Récapitulatif", champs: [] },
 ];
 
@@ -65,6 +93,10 @@ function etapeDuChamp(champ: string) {
   const index = ETAPES.findIndex((etape) => etape.champs.some((c) => champ === c || champ.startsWith(`${c}.`)));
   return index === -1 ? null : index;
 }
+
+const LIEUX: LieuCours[] = ["DOMICILE", "EN_LIGNE", "INDIFFERENT"];
+const SEXES: SexeProfSouhaite[] = ["INDIFFERENT", "FEMME", "HOMME"];
+const SEANCES_PAR_SEMAINE = [1, 2, 3, 4, 5, 6, 7];
 
 const BENEFICIAIRES: { value: TypeBeneficiaire; icon: typeof UserIcon; aide: string }[] = [
   { value: "ENFANT", icon: BabyIcon, aide: "Cours pour un enfant ou un élève de la famille" },
@@ -94,7 +126,12 @@ export function NouvelleDemandeForm() {
       niveauId: "",
       specialiteIds: [],
       description: "",
+      lieuCours: "DOMICILE",
       joursSouhaites: [],
+      plagesHoraires: [],
+      seancesParSemaine: null,
+      dureeSeanceMinutes: null,
+      sexeProfSouhaite: "INDIFFERENT",
       budget: "",
       caracteristiquesProf: "",
     },
@@ -143,6 +180,11 @@ export function NouvelleDemandeForm() {
         quartier: values.quartier || null,
         budget: values.budget ? Number(values.budget.replace(/\s/g, "")) : null,
         joursSouhaites: values.joursSouhaites.length ? values.joursSouhaites : null,
+        plagesHoraires: values.plagesHoraires.length ? values.plagesHoraires : null,
+        seancesParSemaine: values.seancesParSemaine,
+        dureeSeanceMinutes: values.dureeSeanceMinutes,
+        sexeProfSouhaite: values.sexeProfSouhaite,
+        lieuCours: values.lieuCours,
         caracteristiquesProf: values.caracteristiquesProf || null,
       },
       {
@@ -165,6 +207,11 @@ export function NouvelleDemandeForm() {
 
   const specialiteIds = values.specialiteIds ?? [];
   const joursSouhaites = values.joursSouhaites ?? [];
+  const plagesHoraires = values.plagesHoraires ?? [];
+  const rythme = [
+    values.seancesParSemaine ? `${values.seancesParSemaine} séance${values.seancesParSemaine > 1 ? "s" : ""} par semaine` : null,
+    values.dureeSeanceMinutes ? `${formatDuree(values.dureeSeanceMinutes)} par séance` : null,
+  ].filter(Boolean);
   const ville = villes.find((v) => String(v.id) === values.villeId);
   const niveau = niveaux.find((n) => String(n.id) === values.niveauId);
   const matieres = specialites.filter((s) => specialiteIds.includes(s.id));
@@ -182,14 +229,26 @@ export function NouvelleDemandeForm() {
     { label: "Niveau", valeur: niveau?.libelle ?? "-", etape: 2 },
     { label: "Matières", valeur: matieres.map((m) => m.libelle).join(", ") || "-", etape: 2 },
     { label: "Votre besoin", valeur: values.description || "-", etape: 3 },
+    { label: "Lieu des cours", valeur: values.lieuCours ? LIEU_COURS[values.lieuCours] : "-", etape: 3 },
     {
       label: "Jours souhaités",
       valeur: joursSouhaites.map(labelJourSouhaite).join(", ") || "Pas de préférence",
       etape: 3,
     },
     {
+      label: "Heures préférées",
+      valeur: plagesHoraires.map((plage) => PLAGE_HORAIRE[plage]).join(", ") || "Pas de préférence",
+      etape: 3,
+    },
+    { label: "Rythme", valeur: rythme.join(", ") || "Pas de préférence", etape: 3 },
+    {
       label: "Budget mensuel",
       valeur: values.budget ? formatMontant(values.budget.replace(/\s/g, "")) : "Non précisé",
+      etape: 3,
+    },
+    {
+      label: "Professeur souhaité",
+      valeur: values.sexeProfSouhaite ? SEXE_PROF_SOUHAITE[values.sexeProfSouhaite] : "-",
       etape: 3,
     },
     { label: "Attentes sur le professeur", valeur: values.caracteristiquesProf || "Aucune", etape: 3 },
@@ -361,6 +420,24 @@ export function NouvelleDemandeForm() {
 
           <div className="grid gap-2">
             <Label asChild>
+              <span>Lieu des cours</span>
+            </Label>
+            <Controller
+              control={form.control}
+              name="lieuCours"
+              render={({ field }) => (
+                <ChoiceGroup
+                  label="Lieu des cours"
+                  options={LIEUX.map((lieu) => ({ value: lieu, label: LIEU_COURS[lieu] }))}
+                  value={field.value}
+                  onChange={(lieu) => lieu && field.onChange(lieu)}
+                />
+              )}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label asChild>
               <span>Jours souhaités (facultatif)</span>
             </Label>
             <Controller
@@ -380,6 +457,65 @@ export function NouvelleDemandeForm() {
             />
           </div>
 
+          <div className="grid gap-2">
+            <Label asChild>
+              <span>Heures préférées (facultatif)</span>
+            </Label>
+            <Controller
+              control={form.control}
+              name="plagesHoraires"
+              render={({ field }) => (
+                <ChipGroup
+                  label="Heures préférées"
+                  options={PLAGES_HORAIRES.map((plage) => ({ value: plage, label: PLAGE_HORAIRE[plage] }))}
+                  value={field.value}
+                  onChange={(plages) =>
+                    // Garde l'ordre de la journée quel que soit l'ordre des clics.
+                    field.onChange(PLAGES_HORAIRES.filter((plage) => plages.includes(plage)))
+                  }
+                />
+              )}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label asChild>
+              <span>Séances par semaine (facultatif)</span>
+            </Label>
+            <Controller
+              control={form.control}
+              name="seancesParSemaine"
+              render={({ field }) => (
+                <ChoiceGroup
+                  label="Séances par semaine"
+                  options={SEANCES_PAR_SEMAINE.map((n) => ({ value: n, label: String(n) }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                  allowDeselect
+                />
+              )}
+            />
+          </div>
+
+          <div className="grid gap-2">
+            <Label asChild>
+              <span>Durée d&apos;une séance (facultatif)</span>
+            </Label>
+            <Controller
+              control={form.control}
+              name="dureeSeanceMinutes"
+              render={({ field }) => (
+                <ChoiceGroup
+                  label="Durée d'une séance"
+                  options={DUREES_SEANCE.map((minutes) => ({ value: minutes, label: formatDuree(minutes) }))}
+                  value={field.value}
+                  onChange={field.onChange}
+                  allowDeselect
+                />
+              )}
+            />
+          </div>
+
           <FormField
             label="Budget mensuel en FCFA (facultatif)"
             inputMode="numeric"
@@ -388,12 +524,30 @@ export function NouvelleDemandeForm() {
             {...form.register("budget")}
           />
 
+          <div className="grid gap-2">
+            <Label asChild>
+              <span>Vous préférez un professeur...</span>
+            </Label>
+            <Controller
+              control={form.control}
+              name="sexeProfSouhaite"
+              render={({ field }) => (
+                <ChoiceGroup
+                  label="Sexe du professeur souhaité"
+                  options={SEXES.map((sexe) => ({ value: sexe, label: SEXE_PROF_SOUHAITE[sexe] }))}
+                  value={field.value}
+                  onChange={(sexe) => sexe && field.onChange(sexe)}
+                />
+              )}
+            />
+          </div>
+
           <div className="grid gap-1.5">
             <Label htmlFor="caracteristiquesProf">Attentes sur le professeur (facultatif)</Label>
             <Textarea
               id="caracteristiquesProf"
               rows={2}
-              placeholder="Ex : une femme, expérience du brevet ou du bac..."
+              placeholder="Ex : expérience du brevet ou du bac, patient avec les enfants..."
               aria-invalid={errors.caracteristiquesProf ? true : undefined}
               aria-describedby={errors.caracteristiquesProf ? "caracteristiquesProf-error" : undefined}
               {...form.register("caracteristiquesProf")}
