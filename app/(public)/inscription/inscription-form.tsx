@@ -59,7 +59,7 @@ export function InscriptionForm() {
     onSuccess: (session) => {
       justRegistered.current = true;
       setSession(session);
-      toast.success("Bienvenue sur AlloProf !");
+      toast.success("Bienvenue sur Trouve Un Prof !");
       // Le but de l'inscription est de faire une demande.
       router.replace("/client/demandes/nouvelle");
     },

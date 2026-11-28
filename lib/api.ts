@@ -1,7 +1,8 @@
-// Client HTTP unique vers l'API AlloProf (voir docs/01-BRIEF-FRONTEND.md, section 4).
+// Client HTTP unique vers l'API Trouve Un Prof (voir docs/01-BRIEF-FRONTEND.md, section 4).
 
 // Toujours fournie par l'environnement (voir .env.example), jamais en dur.
 const API_URL = process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, "");
+// Nom historique gardé : le changer déconnecterait tous les utilisateurs.
 const TOKEN_KEY = "alloprof_token";
 
 export type ApiErrorDetails = { champ: string; message: string }[] | string | undefined;

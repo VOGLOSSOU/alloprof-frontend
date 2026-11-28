@@ -14,9 +14,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  // Adresse publique du site : sert aux liens absolus de l'aperçu de partage (opengraph-image).
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://trouveunprof.com"),
+  applicationName: "Trouve Un Prof",
   title: {
-    default: "AlloProf : professeurs de maison",
-    template: "%s · AlloProf",
+    default: "Trouve Un Prof : professeurs de maison",
+    template: "%s · Trouve Un Prof",
   },
   description:
     "Décrivez votre besoin, nous trouvons le professeur de maison qu'il vous faut, et vous suivez chaque cours avec un code de présence.",

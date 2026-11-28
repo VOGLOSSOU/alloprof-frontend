@@ -63,7 +63,7 @@ function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
-          © AlloProf. Photos d&apos;illustration :{" "}
+          © Trouve Un Prof. Photos d&apos;illustration :{" "}
           <Link href="/credits" className="underline underline-offset-2 hover:text-foreground">
             crédits
           </Link>

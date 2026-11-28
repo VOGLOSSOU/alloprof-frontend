@@ -10,7 +10,7 @@ export default function ConnexionPage() {
   return (
     <AuthCard
       title="Connexion"
-      description="Accédez à votre espace AlloProf."
+      description="Accédez à votre espace Trouve Un Prof."
       footer={
         <>
           Pas encore de compte ?{" "}

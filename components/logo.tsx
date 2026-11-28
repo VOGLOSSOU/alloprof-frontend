@@ -12,7 +12,7 @@ export function Logo({ href = "/", className }: { href?: string; className?: str
   return (
     <Link href={href} className={cn("inline-flex items-center gap-2 font-semibold", className)}>
       <Symbole taille={32} />
-      <span className="text-lg tracking-tight">AlloProf</span>
+      <span className="text-lg tracking-tight">Trouve Un Prof</span>
     </Link>
   );
 }

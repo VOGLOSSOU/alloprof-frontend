@@ -1,4 +1,4 @@
-# AlloProf — Écrans et parcours
+# Trouve Un Prof - Écrans et parcours
 
 > Document 3/3. Pour chaque écran : à quoi il sert, quelles routes il appelle (détail dans `02-API.md`) et les règles d'interface.
 > Les routes d'API sont notées sans le préfixe `/api`.
@@ -134,7 +134,7 @@ Cliquer sur une notification la marque comme lue (`POST /notifications/:id/lire`
 Dépend de l'envoi d'emails, désactivé pour l'instant. Pour plus tard : pages `/mot-de-passe-oublie` (`POST /auth/password/forgot`) et `/reset-password?token=` (`POST /auth/password/reset`).
 
 ### `/invitation?token=` — Activation du compte prof
-- Message « Bienvenue sur AlloProf, choisissez votre mot de passe », champs mot de passe et confirmation.
+- Message « Bienvenue sur Trouve Un Prof, choisissez votre mot de passe », champs mot de passe et confirmation.
 - Appelle `POST /auth/invitation/accept`, stocke la session puis redirige vers `/prof`.
 - Sur un 400 : « Ce lien n'est plus valide, demandez-en un nouveau à l'administrateur. »
 
@@ -147,7 +147,7 @@ Barre de navigation en bas : **Accueil**, **Demandes**, **Calendrier**, **Paieme
 **1. En haut : « Mes cours aujourd'hui »** (`GET /client/seances/aujourdhui`). C'est l'écran le plus important du client.
 - Pour chaque séance du jour, une carte avec le nom du prof, l'horaire et le **code à 6 chiffres en très grand** (police mono, chiffres espacés : `482 913`).
 - Texte d'aide : « Donnez ce code à votre professeur au début du cours ».
-- Boutons « Copier » et « Envoyer par WhatsApp » au téléphone du prof (`https://wa.me/<tel sans +>?text=Code AlloProf du jour : 482913`).
+- Boutons « Copier » et « Envoyer par WhatsApp » au téléphone du prof (`https://wa.me/<tel sans +>?text=Code Trouve Un Prof du jour : 482913`).
 - **N'appeler cette route que sur cette page**, à l'ouverture : l'appel génère le code.
 - Rafraîchir quand la fenêtre reprend le focus. Une séance validée disparaît de la liste ; afficher alors un message « Cours validé ✓ » à partir des notifications `SEANCE_VALIDEE`, ou simplement l'état vide.
 - État vide : « Pas de cours aujourd'hui ».
@@ -204,7 +204,7 @@ Barre de navigation en bas : **Aujourd'hui**, **Calendrier**, **Missions**, **Pa
    - **`PREVUE`** : un champ **« Code du client »**, 6 cases (OTP input de shadcn, clavier numérique `inputMode="numeric"`), et un bouton « Valider ma présence » qui appelle `POST /prof/seances/:id/valider`.
      - En cas de succès : la carte passe en vert « Présence validée ✓ ».
      - En cas d'erreur : afficher le message de l'API ; pour « encore N essai(s) », afficher N en évidence.
-     - Si `codeGenereLe === null`, afficher en plus : « Le client n'a pas encore ouvert son code, demandez-lui d'ouvrir l'application AlloProf ».
+     - Si `codeGenereLe === null`, afficher en plus : « Le client n'a pas encore ouvert son code, demandez-lui d'ouvrir l'application Trouve Un Prof ».
    - **`PREVUE` bloquée** (`tentativesEchouees >= 5`) : désactiver la saisie et afficher « Validation bloquée, l'administrateur a été prévenu ».
    - **`EFFECTUEE`** : vert, heure de validation.
    - **`ANNULEE`** : gris avec le motif.

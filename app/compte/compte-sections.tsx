@@ -30,7 +30,7 @@ export function CompteInfos() {
     <Card>
       <CardHeader>
         <CardTitle>Mes informations</CardTitle>
-        <CardDescription>Pour modifier ces informations, contactez AlloProf.</CardDescription>
+        <CardDescription>Pour modifier ces informations, contactez Trouve Un Prof.</CardDescription>
       </CardHeader>
       <CardContent>
         <dl className="grid gap-3 text-sm">

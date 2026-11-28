@@ -1,4 +1,4 @@
-# AlloProf - Crédits des photos
+# Trouve Un Prof - Crédits des photos
 
 Photos du site, dans `public/images/`, redimensionnées à 1600 px de large au plus. Elles sont aussi créditées sur la page `/credits` du site, ce qu'exigent les licences CC BY et CC BY-SA.
 
@@ -13,5 +13,5 @@ Photos du site, dans `public/images/`, redimensionnées à 1600 px de large au p
 
 - **Garder la page `/credits`** tant que ces photos sont en ligne : sans elle, les licences CC BY et CC BY-SA ne sont pas respectées.
 - **Le droit à l'image n'est pas couvert par ces licences.** On y voit des mineurs, de dos ou de profil pour la plupart, mais sans accord garanti pour un usage publicitaire. Le droit à l'image est strict en France.
-- **Ces personnes ne sont ni des professeurs ni des élèves d'AlloProf** : ne jamais les présenter comme tels.
-- **À remplacer** par des photos d'une banque d'images avec autorisation des personnes (model release), ou par de vraies photos AlloProf prises avec l'accord écrit des personnes (celui des parents pour les mineurs).
+- **Ces personnes ne sont ni des professeurs ni des élèves de Trouve Un Prof** : ne jamais les présenter comme tels.
+- **À remplacer** par des photos d'une banque d'images avec autorisation des personnes (model release), ou par de vraies photos Trouve Un Prof prises avec l'accord écrit des personnes (celui des parents pour les mineurs).

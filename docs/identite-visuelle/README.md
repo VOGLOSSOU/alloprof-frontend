@@ -1,6 +1,6 @@
-# AlloProf — Identité visuelle
+# Trouve Un Prof - Identité visuelle
 
-La référence pour tout ce qui porte la marque AlloProf : applications, affiches, maquettes, réseaux sociaux.
+La référence pour tout ce qui porte la marque Trouve Un Prof : applications, affiches, maquettes, réseaux sociaux.
 
 - Couleurs en version machine : [`tokens.json`](tokens.json)
 - Logo : [`logos/symbole.png`](logos/symbole.png)
@@ -52,7 +52,7 @@ Le logo est un **symbole carré, sans écriture** : une toque de professeur au-d
 | `public/icons/icon-192.png`, `icon-512.png`, `icon-maskable-512.png` | Écran d'accueil Android |
 | `app/opengraph-image.png` | Aperçu au partage d'un lien (1200 x 630 px) |
 
-- Dans l'en-tête du site, le symbole est suivi du nom « AlloProf » en texte (Geist semi-gras).
+- Dans l'en-tête du site, le symbole est suivi du nom « Trouve Un Prof » en texte (Geist semi-gras).
 - Ne pas changer les couleurs, ne pas déformer, et laisser autour du symbole un espace au moins égal à un quart de sa largeur.
 - Le carré étant pétrole, l'utiliser sur fond clair : sur un fond pétrole, il disparaîtrait.
 

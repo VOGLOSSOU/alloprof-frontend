@@ -9,7 +9,7 @@ import lyceensTableau from "@/public/images/lyceens-tableau.jpg";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "AlloProf cherche pour vous un professeur de maison et vous permet de suivre chaque cours avec un code de présence.",
+    "Trouve Un Prof cherche pour vous un professeur de maison et vous permet de suivre chaque cours avec un code de présence.",
 };
 
 const PRINCIPES = [
@@ -52,7 +52,7 @@ const QUESTIONS = [
   {
     question: "Comment se passe le paiement ?",
     reponse:
-      "Le paiement ne passe pas par le site : vous réglez AlloProf directement, selon les moyens convenus avec notre équipe. Le paiement est ensuite enregistré et vous le retrouvez dans votre espace.",
+      "Le paiement ne passe pas par le site : vous réglez Trouve Un Prof directement, selon les moyens convenus avec notre équipe. Le paiement est ensuite enregistré et vous le retrouvez dans votre espace.",
   },
   {
     question: "Que se passe-t-il si le cours n'est pas validé ?",
@@ -73,12 +73,12 @@ export default function AProposPage() {
     <SiteShell>
       <section className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:pt-16 lg:pb-24">
         <div>
-          <p className="mb-4 inline-flex rounded-full bg-ambre/20 px-3 py-1 text-sm font-medium">À propos d&apos;AlloProf</p>
+          <p className="mb-4 inline-flex rounded-full bg-ambre/20 px-3 py-1 text-sm font-medium">À propos de Trouve Un Prof</p>
           <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
             Trouver un professeur de maison ne devrait pas être un parcours du combattant.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            AlloProf met en relation les familles et les adultes avec des professeurs de maison. Vous nous
+            Trouve Un Prof met en relation les familles et les adultes avec des professeurs de maison. Vous nous
             dites ce qu&apos;il vous faut, nous cherchons, et vous gardez un œil sur chaque cours.
           </p>
         </div>

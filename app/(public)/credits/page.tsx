@@ -42,7 +42,7 @@ export default function CreditsPage() {
         <h1 className="text-3xl font-semibold tracking-tight">Crédits photos</h1>
         <p className="mt-3 text-muted-foreground">
           Les photos du site sont des photos d&apos;illustration sous licence libre. Les personnes représentées ne sont
-          ni des élèves ni des professeurs d&apos;AlloProf. Certaines photos ont été recadrées et redimensionnées.
+          ni des élèves ni des professeurs de Trouve Un Prof. Certaines photos ont été recadrées et redimensionnées.
         </p>
         <ul className="mt-8 divide-y border-y">
           {PHOTOS.map((photo) => (

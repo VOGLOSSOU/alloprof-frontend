@@ -248,15 +248,15 @@ export default function AccueilPage() {
         />
         <div>
           <Symbole taille={56} className="mb-4" />
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">À propos d&apos;AlloProf</h2>
+          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">À propos de Trouve Un Prof</h2>
           <p className="mt-4 text-lg text-muted-foreground">
             Trouver un bon professeur de maison passe souvent par le bouche-à-oreille, et ensuite il est difficile de
-            savoir si les cours ont bien lieu. AlloProf prend en charge la recherche et apporte un suivi clair, pour
+            savoir si les cours ont bien lieu. Trouve Un Prof prend en charge la recherche et apporte un suivi clair, pour
             que vous puissiez vous concentrer sur les progrès.
           </p>
           <Button asChild variant="outline" size="lg" className="mt-6 h-12 px-6 text-base">
             <Link href="/a-propos">
-              En savoir plus sur AlloProf
+              En savoir plus sur Trouve Un Prof
               <ArrowRightIcon />
             </Link>
           </Button>

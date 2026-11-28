@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "AlloProf",
-    short_name: "AlloProf",
+    name: "Trouve Un Prof",
+    short_name: "Trouve Un Prof",
     description: "Des professeurs de maison, et un suivi de chaque cours.",
     start_url: "/",
     display: "standalone",
