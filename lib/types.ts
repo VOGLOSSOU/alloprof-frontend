@@ -244,6 +244,45 @@ export interface Recap {
   marge: number;
 }
 
+// --- Vues admin ---
+
+/** Demande vue par l'admin : toujours avec son client. */
+export type DemandeAdmin = Demande & { client: Client & { user: UserPublic } };
+
+/** Assignation avec son prof et ses créneaux, telle qu'imbriquée dans une demande. */
+export type AssignationAvecProf = Assignation & {
+  professeur: Professeur & { user: UserPublic };
+  creneaux: Creneau[];
+};
+
+/** GET /admin/demandes/:id */
+export type DemandeAdminDetail = DemandeAdmin & {
+  admin: UserPublic | null;
+  assignations: AssignationAvecProf[];
+};
+
+/** GET /admin/demandes/:id/professeurs-compatibles */
+export type ProfesseurCompatible = Professeur & {
+  user: UserPublic;
+  villes: Ville[];
+  niveaux: Niveau[];
+  /** Uniquement les matières de la demande que le prof couvre */
+  specialites: Specialite[];
+  specialitesCouvertes: number;
+  couvreTout: boolean;
+  assignationsActives: number;
+  /** null : pas de préférence du client ; false : sexe du prof non renseigné */
+  sexeCorrespond: boolean | null;
+};
+
+/** Assignation complète (création, détail admin). */
+export type AssignationComplete = Assignation & {
+  demande: DemandeAdmin;
+  professeur: Professeur & { user: UserPublic };
+  creneaux: Creneau[];
+  paiements?: Paiement[];
+};
+
 /** Lien d'activation d'un prof : aucun email n'est envoyé, l'admin transmet `message` par WhatsApp. */
 export interface Invitation {
   lien: string;

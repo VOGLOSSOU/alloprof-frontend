@@ -1,14 +1,13 @@
 import Link from "next/link";
 import { ChevronRightIcon, MapPinIcon } from "lucide-react";
 import { STATUT_DEMANDE } from "@/lib/labels";
+import { matieresDemande } from "@/lib/demande";
 import { formatDate } from "@/lib/format";
 import type { Demande } from "@/lib/types";
 import { StatutBadge } from "@/components/statut-badge";
 
 /** Titre lisible d'une demande : ses matières. */
-export function titreDemande(demande: Pick<Demande, "specialites">) {
-  return demande.specialites.map((s) => s.libelle).join(", ") || "Demande";
-}
+export const titreDemande = matieresDemande;
 
 /** Carte cliquable d'une demande (liste client, accueil client). */
 export function DemandeCard({ demande, href }: { demande: Demande; href: string }) {
