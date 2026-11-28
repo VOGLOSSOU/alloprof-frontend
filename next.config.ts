@@ -9,14 +9,6 @@ const nextConfig: NextConfig = {
     // que sur les segments qui exportent explicitement `instant`.
     instantInsights: { validationLevel: "manual-warning" },
   },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
