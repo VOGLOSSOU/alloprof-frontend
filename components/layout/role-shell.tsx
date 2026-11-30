@@ -4,9 +4,15 @@ import { useUser } from "@/lib/auth";
 import { AdminShell } from "@/components/layout/admin-shell";
 import { MobileShell } from "@/components/layout/mobile-shell";
 import { NAV_CLIENT, NAV_PROF } from "@/components/layout/nav";
+import { BandeauEmailNonVerifie } from "@/components/email-verification";
 
 export function ClientShell({ children }: { children: React.ReactNode }) {
-  return <MobileShell nav={NAV_CLIENT}>{children}</MobileShell>;
+  return (
+    <MobileShell nav={NAV_CLIENT}>
+      <BandeauEmailNonVerifie />
+      {children}
+    </MobileShell>
+  );
 }
 
 export function ProfShell({ children }: { children: React.ReactNode }) {

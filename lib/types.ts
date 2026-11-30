@@ -45,6 +45,8 @@ export interface UserPublic {
   nom: string;
   prenom: string;
   email: string;
+  /** null = email pas encore confirmé (un client ne peut pas envoyer de demande) */
+  emailVerifieLe: string | null;
   telephone: string;
   statut: StatutCompte;
 }
@@ -283,12 +285,14 @@ export type AssignationComplete = Assignation & {
   paiements?: Paiement[];
 };
 
-/** Lien d'activation d'un prof : aucun email n'est envoyé, l'admin transmet `message` par WhatsApp. */
+/** Lien d'activation d'un prof : envoyé par email, et transmissible par WhatsApp via `message`. */
 export interface Invitation {
   lien: string;
   expireLe: string;
   /** Texte prêt à coller dans WhatsApp, lien compris */
   message: string;
+  /** L'invitation est aussi partie par email au prof */
+  emailEnvoye: boolean;
 }
 
 export interface Paginated<T> {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -71,12 +72,20 @@ export function ConnexionForm() {
         {...form.register("identifiant")}
       />
 
-      <PasswordField
-        label="Mot de passe"
-        autoComplete="current-password"
-        error={form.formState.errors.password?.message}
-        {...form.register("password")}
-      />
+      <div className="grid gap-1.5">
+        <PasswordField
+          label="Mot de passe"
+          autoComplete="current-password"
+          error={form.formState.errors.password?.message}
+          {...form.register("password")}
+        />
+        <Link
+          href="/mot-de-passe-oublie"
+          className="justify-self-end text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline"
+        >
+          Mot de passe oublié ?
+        </Link>
+      </div>
 
       <Button type="submit" size="lg" className="h-11 w-full text-base" disabled={login.isPending}>
         {login.isPending && <Loader2Icon className="animate-spin" />}

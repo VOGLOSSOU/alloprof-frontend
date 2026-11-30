@@ -67,7 +67,10 @@ export function ProfesseurForm() {
 
   const referentiels = useReferentiels();
   const creer = useCreerProfesseur();
-  const [cree, setCree] = useState<{ invitation: Invitation; prof: { prenom: string; nom: string; telephone: string } } | null>(null);
+  const [cree, setCree] = useState<{
+    invitation: Invitation;
+    prof: { prenom: string; nom: string; telephone: string; email: string };
+  } | null>(null);
 
   const form = useForm<Input, unknown, Output>({
     resolver: zodResolver(schema),
@@ -97,7 +100,10 @@ export function ProfesseurForm() {
       { ...values, bio: values.bio || undefined },
       {
         onSuccess: ({ invitation }) =>
-          setCree({ invitation, prof: { prenom: values.prenom, nom: values.nom, telephone: values.telephone } }),
+          setCree({
+            invitation,
+            prof: { prenom: values.prenom, nom: values.nom, telephone: values.telephone, email: values.email },
+          }),
         onError: (error) => applyApiErrors(error, form.setError, CHAMPS),
       },
     ),

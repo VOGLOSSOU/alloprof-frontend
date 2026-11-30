@@ -10,12 +10,15 @@ export type ApiErrorDetails = { champ: string; message: string }[] | string | un
 export class ApiError extends Error {
   status: number;
   details: ApiErrorDetails;
+  /** Identifiant stable renvoyé par l'API (ex. "EMAIL_NON_VERIFIE"), à tester plutôt que le message. */
+  code?: string;
 
-  constructor(status: number, message: string, details?: ApiErrorDetails) {
+  constructor(status: number, message: string, details?: ApiErrorDetails, code?: string) {
     super(message);
     this.name = "ApiError";
     this.status = status;
     this.details = details;
+    this.code = code;
   }
 
   /** Erreurs de champ exploitables par react-hook-form (setError). */
@@ -98,6 +101,7 @@ async function request<T>(method: string, path: string, options: RequestOptions 
       response.status,
       data?.message ?? "Erreur inattendue du serveur",
       data?.details,
+      data?.code,
     );
   }
 

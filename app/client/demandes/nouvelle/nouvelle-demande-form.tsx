@@ -15,6 +15,7 @@ import {
   UserIcon,
 } from "lucide-react";
 import { ApiError } from "@/lib/api";
+import { useAuth, useUser } from "@/lib/auth";
 import {
   DUREES_SEANCE,
   JOURS_SOUHAITES,
@@ -31,6 +32,7 @@ import { useReferentiels } from "@/hooks/use-referentiels";
 import { useCreerDemande } from "@/hooks/use-client-demandes";
 import { ChipGroup } from "@/components/chip-group";
 import { ChoiceGroup } from "@/components/choice-group";
+import { lienVerification } from "@/components/email-verification";
 import { FormField } from "@/components/form-field";
 import { ErrorState, ListSkeleton } from "@/components/states";
 import { Alert, AlertDescription } from "@/components/ui/alert";
@@ -114,6 +116,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 export function NouvelleDemandeForm() {
   const router = useRouter();
+  const user = useUser();
+  const { setUser } = useAuth();
   const referentiels = useReferentiels();
   const creer = useCreerDemande();
   const [etape, setEtape] = useState(0);
@@ -190,8 +194,15 @@ export function NouvelleDemandeForm() {
       {
         onSuccess: (demande) => router.replace(`/client/demandes/${demande.id}`),
         onError: (error) => {
-          // Ramène l'utilisateur à la première étape fautive (ex. une matière désactivée entre-temps).
           if (!(error instanceof ApiError)) return;
+          // Email pas encore confirmé (cas limite : la page est normalement protégée en amont).
+          if (error.code === "EMAIL_NON_VERIFIE") {
+            // La session croyait l'email confirmé : on la corrige, sinon la page du code renverrait ici.
+            setUser({ ...user, emailVerifieLe: null });
+            router.replace(lienVerification("/client/demandes/nouvelle"));
+            return;
+          }
+          // Ramène l'utilisateur à la première étape fautive (ex. une matière désactivée entre-temps).
           let premiere: number | null = null;
           for (const { champ, message } of error.fieldErrors) {
             const index = etapeDuChamp(champ);

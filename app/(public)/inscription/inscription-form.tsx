@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -36,16 +36,18 @@ const FIELDS = ["prenom", "nom", "email", "telephone", "password", "adresse"] as
 
 export function InscriptionForm() {
   const router = useRouter();
-  const { status, user, setSession } = useAuth();
+  const { status, user, setSession, logout } = useAuth();
+  // Venu de « Recommencer l'inscription » (mauvaise adresse email) : on repart d'une session vide.
+  const recommencer = useSearchParams().has("recommencer");
   // Vrai dès que l'inscription réussit : la redirection est alors faite par onSuccess.
   const justRegistered = useRef(false);
 
-  // Déjà connecté en arrivant sur la page : direction l'espace du rôle.
+  // Déjà connecté en arrivant sur la page : direction l'espace du rôle, sauf pour recommencer.
   useEffect(() => {
-    if (status === "authenticated" && user && !justRegistered.current) {
-      router.replace(HOME_BY_ROLE[user.role]);
-    }
-  }, [status, user, router]);
+    if (status !== "authenticated" || !user || justRegistered.current) return;
+    if (recommencer) logout();
+    else router.replace(HOME_BY_ROLE[user.role]);
+  }, [status, user, router, recommencer, logout]);
 
   const form = useForm<Input, unknown, Output>({
     resolver: zodResolver(schema),
@@ -59,9 +61,9 @@ export function InscriptionForm() {
     onSuccess: (session) => {
       justRegistered.current = true;
       setSession(session);
-      toast.success("Bienvenue sur Trouve Un Prof !");
-      // Le but de l'inscription est de faire une demande.
-      router.replace("/client/demandes/nouvelle");
+      toast.success("Bienvenue sur Trouve Un Prof ! Un code vient de vous être envoyé par email.");
+      // D'abord confirmer l'email, puis faire une demande (le but de l'inscription).
+      router.replace("/client/verifier-email?next=/client/demandes/nouvelle");
     },
     onError: (error) => applyApiErrors(error, form.setError, FIELDS),
   });

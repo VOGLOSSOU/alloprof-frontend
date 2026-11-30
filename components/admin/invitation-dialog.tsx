@@ -1,6 +1,6 @@
 "use client";
 
-import { CopyIcon, LinkIcon, MessageCircleIcon } from "lucide-react";
+import { CopyIcon, LinkIcon, MailCheckIcon, MessageCircleIcon } from "lucide-react";
 import { toast } from "sonner";
 import { formatDateHeure, waLink } from "@/lib/format";
 import type { Invitation } from "@/lib/types";
@@ -27,7 +27,7 @@ async function copier(texte: string, quoi: string) {
 }
 
 /**
- * Lien d'activation d'un prof. Aucun email n'est envoyé : l'admin transmet
+ * Lien d'activation d'un prof. Il part par email, et l'admin peut aussi transmettre
  * le message (qui contient le lien) par WhatsApp. Sert à la création et à la régénération.
  */
 export function InvitationDialog({
@@ -38,7 +38,7 @@ export function InvitationDialog({
   closeLabel = "Terminé",
 }: {
   invitation: Invitation | null;
-  prof: { prenom: string; nom: string; telephone: string } | null;
+  prof: { prenom: string; nom: string; telephone: string; email: string } | null;
   open: boolean;
   onClose: () => void;
   closeLabel?: string;
@@ -55,12 +55,22 @@ export function InvitationDialog({
           </DialogDescription>
         </DialogHeader>
 
-        <Alert>
-          <MessageCircleIcon />
-          <AlertDescription>
-            Aucun email n&apos;est envoyé : envoyez ce message au professeur sur WhatsApp.
-          </AlertDescription>
-        </Alert>
+        {invitation.emailEnvoye ? (
+          <Alert>
+            <MailCheckIcon />
+            <AlertDescription>
+              Une invitation a été envoyée par email à {prof.email}. Vous pouvez aussi lui envoyer ce message
+              sur WhatsApp, plus sûr d&apos;être lu rapidement.
+            </AlertDescription>
+          </Alert>
+        ) : (
+          <Alert>
+            <MessageCircleIcon />
+            <AlertDescription>
+              L&apos;email n&apos;a pas pu partir : envoyez ce message au professeur sur WhatsApp.
+            </AlertDescription>
+          </Alert>
+        )}
 
         <div className="grid gap-1.5">
           <Label htmlFor="invitation-message">Message à envoyer</Label>
