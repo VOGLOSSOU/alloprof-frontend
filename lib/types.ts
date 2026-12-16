@@ -295,6 +295,66 @@ export interface Invitation {
   emailEnvoye: boolean;
 }
 
+// --- Vues espace client / prof ---
+
+/** Séance vue par le client : avec son prof (le code n'est présent que dans /client/seances/aujourdhui). */
+export type SeanceClient = Seance & {
+  assignation: Pick<Assignation, "id" | "statut" | "demandeId" | "professeurId"> & {
+    professeur: Professeur & { user: UserPublic };
+  };
+};
+
+/** Demande vue par le prof : sans budget, ni note admin, ni sexe souhaité, avec le client. */
+export type DemandeProf = Omit<Demande, "budget" | "noteAdmin" | "traiteePar" | "sexeProfSouhaite"> & {
+  client: Client & { user: UserPublic };
+};
+
+/** Séance vue par le prof : avec la demande et le client. */
+export type SeanceProf = Seance & {
+  assignation: Pick<Assignation, "id" | "statut" | "demandeId"> & { demande: DemandeProf };
+};
+
+/** Mission du prof (GET /prof/assignations) : sans le tarif client. */
+export type MissionProf = Pick<
+  Assignation,
+  "id" | "demandeId" | "statut" | "dateDebut" | "dateFin" | "uniteTarif" | "tarifProf"
+> & { demande: DemandeProf; creneaux: Creneau[] };
+
+export type NotificationsPage = Paginated<Notification> & { nonLues: number };
+
+// --- Vues admin (suite) ---
+
+export type AssignationListe = Assignation & {
+  demande: DemandeAdmin;
+  professeur: Professeur & { user: UserPublic };
+};
+
+export type SeanceAdmin = Seance & {
+  assignation: Pick<Assignation, "id" | "statut" | "demandeId" | "professeurId"> & {
+    professeur: Professeur & { user: UserPublic };
+  };
+};
+
+export type PaiementAdmin = Paiement & {
+  assignation: Pick<Assignation, "id" | "demandeId" | "professeurId" | "uniteTarif" | "tarifClient" | "tarifProf"> & {
+    professeur: Professeur & { user: UserPublic };
+    demande: { id: number; client: Client & { user: UserPublic } };
+  };
+};
+
+/** Prof dans la liste admin : compteActive = 0 tant que l'invitation n'est pas utilisée. */
+export type ProfesseurListe = ProfesseurAvecReferentiels & {
+  user: UserPublic & { compteActive: 0 | 1 };
+};
+
+export type ProfesseurDetail = ProfesseurListe & {
+  assignations: (Assignation & { demande: DemandeAdmin; creneaux: Creneau[] })[];
+};
+
+export type ClientListe = UserPublic & { createdAt: string; client: Client };
+
+export type ClientDetail = ClientListe & { client: Client & { demandes: Demande[] } };
+
 export interface Paginated<T> {
   data: T[];
   total: number;

@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { Welcome } from "@/components/welcome";
+import { ProfAujourdhui } from "./prof-aujourdhui";
 
 export const metadata: Metadata = { title: "Aujourd'hui" };
 
 export default function Page() {
-  return <Welcome etape={4} description="Vos cours du jour et la validation de présence." />;
+  return <ProfAujourdhui />;
 }

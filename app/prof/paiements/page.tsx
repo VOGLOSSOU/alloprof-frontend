@@ -1,8 +1,17 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { PageHeader } from "@/components/page-header";
+import { PaiementsProf } from "./paiements-prof";
 
 export const metadata: Metadata = { title: "Paiements" };
 
 export default function Page() {
-  return <ComingSoon title="Paiements" etape={5} />;
+  return (
+    <>
+      <PageHeader title="Paiements" description="Les paiements reçus pour vos missions." />
+      <Suspense>
+        <PaiementsProf />
+      </Suspense>
+    </>
+  );
 }

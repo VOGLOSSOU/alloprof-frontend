@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { PageHeader } from "@/components/page-header";
+import { CalendrierProf } from "./calendrier-prof";
 
 export const metadata: Metadata = { title: "Calendrier" };
 
 export default function Page() {
-  return <ComingSoon title="Calendrier" etape={4} />;
+  return (
+    <>
+      <PageHeader title="Calendrier" description="Vos séances du mois : votre paiement dépend des séances effectuées." />
+      <CalendrierProf />
+    </>
+  );
 }

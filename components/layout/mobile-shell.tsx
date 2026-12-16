@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
 import { UserMenu } from "@/components/layout/user-menu";
+import { NotificationsBell } from "@/components/layout/notifications-bell";
 import { isActive, type NavItem } from "@/components/layout/nav";
 
 /** Espaces client et prof : en-tête, contenu centré, barre de navigation en bas. */
@@ -18,6 +19,7 @@ export function MobileShell({ nav, children }: { nav: NavItem[]; children: React
         <div className="mx-auto flex h-14 w-full max-w-2xl items-center justify-between px-4">
           <Logo href={rootHref} />
           <div className="flex items-center gap-1">
+            <NotificationsBell />
             <UserMenu />
           </div>
         </div>

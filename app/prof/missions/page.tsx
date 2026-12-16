@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { PageHeader } from "@/components/page-header";
+import { MissionsProf } from "./missions-prof";
 
 export const metadata: Metadata = { title: "Mes missions" };
 
 export default function Page() {
-  return <ComingSoon title="Mes missions" etape={5} />;
+  return (
+    <>
+      <PageHeader title="Mes missions" description="Vos élèves, leur adresse et votre planning." />
+      <MissionsProf />
+    </>
+  );
 }

@@ -9,6 +9,7 @@ import { Logo } from "@/components/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { UserMenu } from "@/components/layout/user-menu";
+import { NotificationsBell } from "@/components/layout/notifications-bell";
 import { isActive, NAV_ADMIN } from "@/components/layout/nav";
 
 function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
@@ -76,6 +77,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
           <span className="hidden text-sm text-muted-foreground lg:block">Back-office</span>
           <div className="flex items-center gap-1">
+            <NotificationsBell />
             <UserMenu />
           </div>
         </header>

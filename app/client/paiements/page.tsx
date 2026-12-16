@@ -1,8 +1,17 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/coming-soon";
+import { PageHeader } from "@/components/page-header";
+import { PaiementsClient } from "./paiements-client";
 
 export const metadata: Metadata = { title: "Paiements" };
 
 export default function Page() {
-  return <ComingSoon title="Paiements" etape={5} />;
+  return (
+    <>
+      <PageHeader title="Paiements" description="Les paiements que nous avons enregistrés pour vos cours." />
+      <Suspense>
+        <PaiementsClient />
+      </Suspense>
+    </>
+  );
 }
