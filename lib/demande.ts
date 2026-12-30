@@ -40,7 +40,7 @@ export function infosDemande(demande: Demande): LigneInfo[] {
     { label: "Niveau", valeur: demande.niveau.libelle },
     { label: "Matières", valeur: matieresDemande(demande) },
     { label: "Besoin", valeur: demande.description },
-    { label: "Budget mensuel", valeur: demande.budget != null ? formatMontant(demande.budget) : "Non précisé" },
+    { label: "Budget mensuel", valeur: demande.budget != null ? formatMontant(demande.budget, demande.devise) : "Non précisé" },
     { label: "Attentes sur le professeur", valeur: demande.caracteristiquesProf || "Aucune" },
   ];
 }

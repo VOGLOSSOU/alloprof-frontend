@@ -1,5 +1,7 @@
 "use client";
 
+import { DecalerCours } from "@/components/planning-famille";
+
 import { useState } from "react";
 import { formatHeure, nomComplet } from "@/lib/format";
 import { useClientSeances } from "@/hooks/use-espace";
@@ -16,6 +18,7 @@ export function CalendrierClient() {
 
   return (
     <div className="grid gap-4">
+      <p className="text-sm text-muted-foreground">Horaires de Paris. Sélectionnez un jour pour déplacer un cours.</p>
       <ResumeSeances seances={query.data} />
       <CalendrierMois
         periode={periode}
@@ -29,6 +32,7 @@ export function CalendrierClient() {
                 {formatHeure(seance.heureDebut)} - {formatHeure(seance.heureFin)}
               </span>
               <span className="text-muted-foreground">avec {nomComplet(seance.assignation.professeur.user)}</span>
+              <DecalerCours seance={seance} />
               {seance.motifAnnulation && <span className="text-muted-foreground">Motif : {seance.motifAnnulation}</span>}
             </div>
             <SeanceBadge seance={seance} />

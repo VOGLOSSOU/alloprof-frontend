@@ -107,7 +107,7 @@ export function AssignationsTable() {
                         {a.dateFin ? ` → ${formatDate(a.dateFin)}` : ""}
                       </TableCell>
                       <TableCell className="text-right whitespace-nowrap">
-                        {formatMontant(a.tarifClient)} / {formatMontant(a.tarifProf)}
+                        {formatMontant(a.tarifClient, a.devise)} / {formatMontant(a.tarifProf, a.devise)}
                         <div className="text-xs text-muted-foreground">{UNITE_TARIF[a.uniteTarif]}</div>
                       </TableCell>
                       <TableCell>

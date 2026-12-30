@@ -1,5 +1,7 @@
 "use client";
 
+import { Communes } from "@/components/communes";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -202,20 +204,22 @@ export function ProfesseurForm() {
             ).map(({ name, label, options }) => (
               <div key={name} className="grid gap-2">
                 <Label asChild>
-                  <span>{label}</span>
+                  <span>{name === "villeIds" ? "Zone d’intervention" : label}</span>
                 </Label>
                 <Controller
                   control={form.control}
                   name={name}
                   render={({ field }) => (
-                    <ChipGroup
+                    name === "villeIds" ? (
+                    <Communes multiple options={[...options]} value={field.value} onChange={field.onChange} />
+                  ) : (<ChipGroup
                       label={label}
                       options={[...options]}
                       value={field.value}
                       onChange={field.onChange}
                       invalid={!!errors[name]}
                       describedBy={errors[name] ? `${name}-error` : undefined}
-                    />
+                    />)
                   )}
                 />
                 <FieldError id={`${name}-error`} message={errors[name]?.message} />

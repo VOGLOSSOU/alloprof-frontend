@@ -1,5 +1,7 @@
 "use client";
 
+import { NavCount } from "@/components/layout/nav-count";
+
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -32,7 +34,7 @@ function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
             )}
           >
             <Icon className="size-4" />
-            {label}
+            {label}<span className="ml-auto"><NavCount href={href} /></span>
           </Link>
         );
       })}

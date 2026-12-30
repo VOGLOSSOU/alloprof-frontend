@@ -77,7 +77,7 @@ export function MissionsProf() {
                 </div>
                 <InfoList
                   lignes={[
-                    { label: "Votre tarif", valeur: `${formatMontant(mission.tarifProf)} ${UNITE_TARIF[mission.uniteTarif]}` },
+                    { label: "Votre tarif", valeur: `${formatMontant(mission.tarifProf, mission.devise)} ${UNITE_TARIF[mission.uniteTarif]}` },
                     {
                       label: "Période",
                       valeur: `Depuis le ${formatDate(mission.dateDebut, "d MMMM yyyy")}${mission.dateFin ? `, jusqu'au ${formatDate(mission.dateFin, "d MMMM yyyy")}` : ""}`,

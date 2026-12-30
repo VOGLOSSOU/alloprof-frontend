@@ -1,5 +1,7 @@
 "use client";
 
+import { NavCount } from "@/components/layout/nav-count";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -44,7 +46,7 @@ export function MobileShell({ nav, children }: { nav: NavItem[]; children: React
                     active && "text-primary",
                   )}
                 >
-                  <Icon className="size-5" />
+                  <span className="relative"><Icon className="size-5" /><span className="absolute -top-2 left-4"><NavCount href={href} /></span></span>
                   {label}
                 </Link>
               </li>

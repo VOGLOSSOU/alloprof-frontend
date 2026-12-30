@@ -21,6 +21,7 @@ import { Label } from "@/components/ui/label";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
 export interface PaiementPrerempli {
+  devise: string | null;
   sens: SensPaiement;
   periode: Periode;
   montant: number;
@@ -104,8 +105,8 @@ function FormulairePaiement({
       {avertissement && <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-900">{avertissement}</p>}
 
       <div className="grid gap-1.5">
-        <Label htmlFor="montant">Montant</Label>
-        <Input id="montant" inputMode="numeric" autoFocus value={montant} onChange={(e) => setMontant(e.target.value.replace(/[^\d]/g, ""))} />
+        <Label htmlFor="montant">Montant ({prerempli.devise === "EUR" ? "€" : "FCFA"})</Label>
+        <Input id="montant" inputMode="decimal" autoFocus value={montant} onChange={(e) => setMontant(e.target.value.replace(",", "."))} />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-1.5">
@@ -140,7 +141,7 @@ function FormulairePaiement({
         <Button type="button" variant="ghost" onClick={onClose}>
           Annuler
         </Button>
-        <Button type="submit" disabled={!Number(montant) || enregistrer.isPending}>
+        <Button type="submit" disabled={!/^\d+(?:\.\d{1,2})?$/.test(montant) || !Number(montant) || enregistrer.isPending}>
           {enregistrer.isPending && <Loader2Icon className="animate-spin" />}
           Enregistrer
         </Button>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Communes } from "@/components/communes";
+
 import { useState } from "react";
 import { CheckIcon, Loader2Icon, PencilIcon, PlusIcon, XIcon } from "lucide-react";
 import type { Niveau, Specialite, Ville } from "@/lib/types";
@@ -66,7 +68,7 @@ function Ligne({ type, champ, element }: { type: TypeReferentiel; champ: "nom" |
         )}
       </TableCell>
       <TableCell className="text-right whitespace-nowrap">
-        {!edition && (
+        {!edition && type !== "villes" && (
           <Button
             size="sm"
             variant="ghost"
@@ -104,7 +106,12 @@ function Onglet({ type, champ, ajout }: { type: TypeReferentiel; champ: "nom" | 
 
   return (
     <div className="grid gap-4">
-      <form
+      {type === "villes" ? (
+        <div className="max-w-md">
+          <p className="mb-2 text-sm text-muted-foreground">Sélectionnez une commune pour l’ajouter au référentiel.</p>
+          <Communes value={[]} options={[]} onChange={() => void query.refetch()} />
+        </div>
+      ) : <form
         className="flex flex-wrap gap-2"
         onSubmit={(event) => {
           event.preventDefault();
@@ -134,7 +141,7 @@ function Onglet({ type, champ, ajout }: { type: TypeReferentiel; champ: "nom" | 
           {enregistrer.isPending ? <Loader2Icon className="animate-spin" /> : <PlusIcon />}
           Ajouter
         </Button>
-      </form>
+      </form>}
       {estNiveaux && <p className="text-xs text-muted-foreground">L&apos;ordre sert à trier les niveaux, du plus petit au plus grand.</p>}
       <div className="rounded-xl border bg-card">
         <Table>

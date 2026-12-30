@@ -22,9 +22,11 @@ import { cn } from "@/lib/utils";
 export function lienNotification(notification: Notification, role: Role) {
   const data = notification.data ?? {};
   if (role === "ADMIN") {
+    if (notification.type === "PLANNING_MODIFIE" && data.assignationId) return `/admin/assignations/${data.assignationId}?onglet=${data.seanceId ? "seances" : "planning"}`;
     if (notification.type === "SEANCE_BLOQUEE" && data.assignationId) return `/admin/assignations/${data.assignationId}?onglet=seances`;
     return data.demandeId ? `/admin/demandes/${data.demandeId}` : "/admin";
   }
+  if (role === "PROFESSEUR" && data.seanceId && notification.type === "PLANNING_MODIFIE") return "/prof/calendrier";
   if (role === "PROFESSEUR") return notification.type === "PAIEMENT_RECU" ? "/prof/paiements" : "/prof/missions";
   if (notification.type === "SEANCE_VALIDEE") return "/client/calendrier";
   if (notification.type === "PAIEMENT_ENREGISTRE") return "/client/paiements";

@@ -98,7 +98,7 @@ export function PaiementsTable() {
                           </Link>
                         </div>
                       </TableCell>
-                      <TableCell className="text-right whitespace-nowrap">{formatMontant(paiement.montant)}</TableCell>
+                      <TableCell className="text-right whitespace-nowrap">{formatMontant(paiement.montant, paiement.devise)}</TableCell>
                       <TableCell className="text-muted-foreground">
                         {paiement.mode ? MODE_PAIEMENT[paiement.mode] : "-"}
                         {paiement.reference && <div className="text-xs">Réf. {paiement.reference}</div>}

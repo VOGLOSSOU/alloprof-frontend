@@ -127,7 +127,7 @@ export function DemandesTable() {
                       <TableCell>{demande.niveau.libelle}</TableCell>
                       <TableCell className="max-w-56 truncate">{matieresDemande(demande)}</TableCell>
                       <TableCell className="text-right whitespace-nowrap">
-                        {demande.budget != null ? formatMontant(demande.budget) : "-"}
+                        {demande.budget != null ? formatMontant(demande.budget, demande.devise) : "-"}
                       </TableCell>
                       <TableCell>
                         <StatutBadge value={STATUT_DEMANDE[demande.statut]} />

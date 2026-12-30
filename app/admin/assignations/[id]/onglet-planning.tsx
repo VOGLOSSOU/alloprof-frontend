@@ -131,9 +131,9 @@ function Conditions({ assignation }: { assignation: AssignationComplete }) {
       label: "Période",
       valeur: `Du ${formatDate(assignation.dateDebut, "d MMMM yyyy")}${assignation.dateFin ? ` au ${formatDate(assignation.dateFin, "d MMMM yyyy")}` : ", sans date de fin"}`,
     },
-    { label: "Tarif client", valeur: `${formatMontant(assignation.tarifClient)} ${UNITE_TARIF[assignation.uniteTarif]}` },
-    { label: "Tarif professeur", valeur: `${formatMontant(assignation.tarifProf)} ${UNITE_TARIF[assignation.uniteTarif]}` },
-    { label: "Marge", valeur: `${formatMontant(Number(assignation.tarifClient) - Number(assignation.tarifProf))} ${UNITE_TARIF[assignation.uniteTarif]}` },
+    { label: "Tarif client", valeur: `${formatMontant(assignation.tarifClient, assignation.devise)} ${UNITE_TARIF[assignation.uniteTarif]}` },
+    { label: "Tarif professeur", valeur: `${formatMontant(assignation.tarifProf, assignation.devise)} ${UNITE_TARIF[assignation.uniteTarif]}` },
+    { label: "Marge", valeur: `${formatMontant(Number(assignation.tarifClient) - Number(assignation.tarifProf), assignation.devise)} ${UNITE_TARIF[assignation.uniteTarif]}` },
   ];
 
   return (
@@ -183,15 +183,15 @@ function Conditions({ assignation }: { assignation: AssignationComplete }) {
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="grid gap-1.5">
                 <Label htmlFor="tarifClient">Tarif client</Label>
-                <Input id="tarifClient" inputMode="numeric" value={valeurs.tarifClient} onChange={(e) => setValeurs({ ...valeurs, tarifClient: e.target.value.replace(/[^\d]/g, "") })} />
+                <Input id="tarifClient" inputMode="decimal" value={valeurs.tarifClient} onChange={(e) => setValeurs({ ...valeurs, tarifClient: e.target.value.replace(",", ".") })} />
               </div>
               <div className="grid gap-1.5">
                 <Label htmlFor="tarifProf">Tarif professeur</Label>
-                <Input id="tarifProf" inputMode="numeric" value={valeurs.tarifProf} onChange={(e) => setValeurs({ ...valeurs, tarifProf: e.target.value.replace(/[^\d]/g, "") })} />
+                <Input id="tarifProf" inputMode="decimal" value={valeurs.tarifProf} onChange={(e) => setValeurs({ ...valeurs, tarifProf: e.target.value.replace(",", ".") })} />
               </div>
             </div>
             <p className={marge < 0 ? "text-sm font-medium text-destructive" : "text-sm text-muted-foreground"}>
-              Marge : {formatMontant(marge)} {UNITE_TARIF[valeurs.uniteTarif]}
+              Marge : {formatMontant(marge, assignation.devise)} {UNITE_TARIF[valeurs.uniteTarif]}
             </p>
             <div className="grid gap-1.5">
               <Label htmlFor="dateFin">Date de fin (facultatif)</Label>
@@ -199,7 +199,7 @@ function Conditions({ assignation }: { assignation: AssignationComplete }) {
               <p className="text-xs text-muted-foreground">Avancer la date de fin supprime les séances prévues après elle.</p>
             </div>
             <div className="flex gap-2">
-              <Button type="submit" disabled={modifier.isPending || !valeurs.tarifClient || !valeurs.tarifProf}>
+              <Button type="submit" disabled={modifier.isPending || ![valeurs.tarifClient, valeurs.tarifProf].every((n) => /^\d+(?:\.\d{1,2})?$/.test(n))}>
                 {modifier.isPending && <Loader2Icon className="animate-spin" />}
                 Enregistrer
               </Button>

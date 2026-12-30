@@ -107,6 +107,7 @@ export interface Referentiels {
 }
 
 export interface Demande {
+  devise: "EUR" | "XOF" | null;
   id: number;
   clientId: number;
   villeId: number;
@@ -149,6 +150,7 @@ export interface Creneau {
 }
 
 export interface Assignation {
+  devise: "EUR" | "XOF" | null;
   id: number;
   demandeId: number;
   professeurId: number;
@@ -188,6 +190,7 @@ export interface Seance {
 }
 
 export interface Paiement {
+  devise: "EUR" | "XOF" | null;
   id: number;
   assignationId: number;
   sens: SensPaiement;
@@ -230,6 +233,7 @@ export interface MontantsRecap {
 }
 
 export interface Recap {
+  devise: "EUR" | "XOF" | null;
   periode: { annee: number; mois: number };
   uniteTarif: UniteTarif;
   seances: {
@@ -317,7 +321,7 @@ export type SeanceProf = Seance & {
 /** Mission du prof (GET /prof/assignations) : sans le tarif client. */
 export type MissionProf = Pick<
   Assignation,
-  "id" | "demandeId" | "statut" | "dateDebut" | "dateFin" | "uniteTarif" | "tarifProf"
+  "id" | "demandeId" | "statut" | "dateDebut" | "dateFin" | "devise" | "uniteTarif" | "tarifProf"
 > & { demande: DemandeProf; creneaux: Creneau[] };
 
 export type NotificationsPage = Paginated<Notification> & { nonLues: number };
@@ -336,7 +340,7 @@ export type SeanceAdmin = Seance & {
 };
 
 export type PaiementAdmin = Paiement & {
-  assignation: Pick<Assignation, "id" | "demandeId" | "professeurId" | "uniteTarif" | "tarifClient" | "tarifProf"> & {
+  assignation: Pick<Assignation, "id" | "demandeId" | "professeurId" | "devise" | "uniteTarif" | "tarifClient" | "tarifProf"> & {
     professeur: Professeur & { user: UserPublic };
     demande: { id: number; client: Client & { user: UserPublic } };
   };

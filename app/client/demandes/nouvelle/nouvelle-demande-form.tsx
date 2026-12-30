@@ -39,7 +39,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { Communes } from "@/components/communes";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 
@@ -63,7 +63,7 @@ const schema = z.object({
   budget: z
     .string()
     .trim()
-    .refine((value) => value === "" || /^\d+$/.test(value.replace(/\s/g, "")), "Saisissez un montant en chiffres"),
+    .refine((value) => value === "" || /^\d+(?:[.,]\d{1,2})?$/.test(value.replace(/\s/g, "").replace(",", ".")), "Saisissez un montant en chiffres"),
   caracteristiquesProf: z.string().trim().max(2000, "2000 caractères maximum"),
 });
 
@@ -182,7 +182,7 @@ export function NouvelleDemandeForm() {
         specialiteIds: values.specialiteIds,
         description: values.description,
         quartier: values.quartier || null,
-        budget: values.budget ? Number(values.budget.replace(/\s/g, "")) : null,
+        budget: values.budget ? Number(values.budget.replace(/\s/g, "").replace(",", ".")) : null,
         joursSouhaites: values.joursSouhaites.length ? values.joursSouhaites : null,
         plagesHoraires: values.plagesHoraires.length ? values.plagesHoraires : null,
         seancesParSemaine: values.seancesParSemaine,
@@ -254,7 +254,7 @@ export function NouvelleDemandeForm() {
     { label: "Rythme", valeur: rythme.join(", ") || "Pas de préférence", etape: 3 },
     {
       label: "Budget mensuel",
-      valeur: values.budget ? formatMontant(values.budget.replace(/\s/g, "")) : "Non précisé",
+      valeur: values.budget ? formatMontant(values.budget.replace(/\s/g, "").replace(",", ".")) : "Non précisé",
       etape: 3,
     },
     {
@@ -344,21 +344,11 @@ export function NouvelleDemandeForm() {
       {etape === 1 && (
         <div className="grid gap-4">
           <div className="grid gap-1.5">
-            <Label htmlFor="villeId">Ville</Label>
-            <NativeSelect
-              id="villeId"
-              className="w-full [&_select]:h-11 [&_select]:text-base md:[&_select]:h-9 md:[&_select]:text-sm"
-              aria-invalid={errors.villeId ? true : undefined}
-              aria-describedby={errors.villeId ? "villeId-error" : undefined}
-              {...form.register("villeId")}
-            >
-              <NativeSelectOption value="">Choisir une ville</NativeSelectOption>
-              {villes.map((v) => (
-                <NativeSelectOption key={v.id} value={String(v.id)}>
-                  {v.nom}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
+            <Controller control={form.control} name="villeId" render={({ field }) => (
+              <Communes options={villes.map((v) => ({ value: v.id, label: v.nom }))}
+                value={field.value ? [Number(field.value)] : []}
+                onChange={(ids) => field.onChange(ids.length ? String(ids[0]) : "")} />
+            )} />
             <FieldError id="villeId-error" message={errors.villeId?.message} />
           </div>
           <FormField
@@ -374,20 +364,12 @@ export function NouvelleDemandeForm() {
         <div className="grid gap-5">
           <div className="grid gap-1.5">
             <Label htmlFor="niveauId">Niveau</Label>
-            <NativeSelect
-              id="niveauId"
-              className="w-full [&_select]:h-11 [&_select]:text-base md:[&_select]:h-9 md:[&_select]:text-sm"
-              aria-invalid={errors.niveauId ? true : undefined}
-              aria-describedby={errors.niveauId ? "niveauId-error" : undefined}
-              {...form.register("niveauId")}
-            >
-              <NativeSelectOption value="">Choisir un niveau</NativeSelectOption>
-              {niveauxTries.map((n) => (
-                <NativeSelectOption key={n.id} value={String(n.id)}>
-                  {n.libelle}
-                </NativeSelectOption>
-              ))}
-            </NativeSelect>
+            <select id="niveauId" size={Math.min(6, Math.max(2, niveauxTries.length))}
+              className="h-48 w-full overflow-y-auto rounded-lg border bg-background p-1 text-base focus-visible:ring-2 focus-visible:ring-primary [&_option]:rounded-md [&_option]:p-2"
+              aria-invalid={!!errors.niveauId} aria-describedby="niveauId-error" {...form.register("niveauId")}>
+              <option disabled value="">Choisir un niveau</option>
+              {niveauxTries.map((n) => <option key={n.id} value={String(n.id)}>{n.libelle}</option>)}
+            </select>
             <FieldError id="niveauId-error" message={errors.niveauId?.message} />
           </div>
           <div className="grid gap-2">
@@ -528,9 +510,9 @@ export function NouvelleDemandeForm() {
           </div>
 
           <FormField
-            label="Budget mensuel en FCFA (facultatif)"
-            inputMode="numeric"
-            placeholder="Ex : 30000"
+            label="Budget mensuel en euros (facultatif)"
+            inputMode="decimal"
+            placeholder="Ex : 150"
             error={errors.budget?.message}
             {...form.register("budget")}
           />

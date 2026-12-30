@@ -1,5 +1,7 @@
 "use client";
 
+import { Communes } from "@/components/communes";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -86,7 +88,7 @@ function FormulaireProf({ prof }: { prof: ProfesseurDetail }) {
   const groupes = referentiels.data
     ? ([
         ["specialiteIds", "Matières", referentiels.data.specialites.map((s) => ({ value: s.id, label: s.libelle }))],
-        ["villeIds", "Villes", referentiels.data.villes.map((v) => ({ value: v.id, label: v.nom }))],
+        ["villeIds", "Villes", [...referentiels.data.villes, ...prof.villes].map((v) => ({ value: v.id, label: v.nom }))],
         ["niveauIds", "Niveaux", [...referentiels.data.niveaux].sort((a, b) => a.ordre - b.ordre).map((n) => ({ value: n.id, label: n.libelle }))],
       ] as const)
     : [];
@@ -149,7 +151,11 @@ function FormulaireProf({ prof }: { prof: ProfesseurDetail }) {
           </div>
           {groupes.map(([name, label, options]) => (
             <div key={name} className="grid gap-2">
-              <Label asChild>
+              {name === "villeIds" ? (
+                <Communes multiple options={[...options]} value={valeurs.villeIds ?? []}
+                  onChange={(ids) => form.setValue("villeIds", ids, { shouldDirty: true, shouldValidate: true })} />
+              ) : (<>
+                <Label asChild>
                 <span>{label}</span>
               </Label>
               <ChipGroup
@@ -159,6 +165,7 @@ function FormulaireProf({ prof }: { prof: ProfesseurDetail }) {
                 onChange={(ids) => form.setValue(name, ids, { shouldDirty: true, shouldValidate: true })}
                 invalid={!!errors[name]}
               />
+              </>)}
               {errors[name] && <p className="text-sm text-destructive">{errors[name]?.message}</p>}
             </div>
           ))}

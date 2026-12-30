@@ -19,7 +19,7 @@ import type {
 /** Assignation telle que le client la voit dans le détail d'une demande (sans tarifProf). */
 export type AssignationClient = Pick<
   Assignation,
-  "id" | "statut" | "dateDebut" | "dateFin" | "uniteTarif" | "tarifClient"
+  "id" | "statut" | "dateDebut" | "dateFin" | "devise" | "uniteTarif" | "tarifClient"
 > & {
   professeur: Professeur & { user: UserPublic };
   creneaux: Creneau[];

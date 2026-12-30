@@ -3,20 +3,25 @@ import { fr } from "date-fns/locale";
 import { JOURS_SEMAINE } from "@/lib/labels";
 import type { Creneau, Montant } from "@/lib/types";
 
-export const TIMEZONE = "Africa/Porto-Novo";
+export const TIMEZONE = "Europe/Paris";
 
-const montantFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
+const montantFormatter = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 2 });
 
-/** "5000.00" ou 5000 → "5 000 FCFA" */
-export function formatMontant(value: Montant | null | undefined) {
+/** "150.50" ou 150.5 → "150,5 €" */
+export function formatMontant(value: Montant | null | undefined, devise: string | null = "EUR") {
   if (value === null || value === undefined || value === "") return "-";
-  return `${montantFormatter.format(Number(value))} FCFA`;
+  return `${montantFormatter.format(Number(value))} ${devise === "EUR" ? "€" : "FCFA"}`;
 }
 
 /** Date métier "AAAA-MM-JJ" ou horodatage ISO → "3 nov. 2026" (ou le motif donné). */
 export function formatDate(value: string | null | undefined, pattern = "d MMM yyyy") {
   if (!value) return "-";
-  return format(parseISO(value), pattern, { locale: fr });
+  const date = parseISO(value);
+  if (value.includes("T")) {
+    const paris = new Intl.DateTimeFormat("sv-SE", { timeZone: TIMEZONE, dateStyle: "short", timeStyle: "medium" }).format(date);
+    return format(parseISO(paris.replace(" ", "T")), pattern, { locale: fr });
+  }
+  return format(date, pattern, { locale: fr });
 }
 
 /** Horodatage ISO → "3 nov. 2026 à 16:04" */
@@ -52,15 +57,15 @@ export function trierCreneaux<T extends Pick<Creneau, "jourSemaine" | "heureDebu
   );
 }
 
-/** Date du jour à Porto-Novo, au format "AAAA-MM-JJ". */
+/** Date du jour à Paris, au format "AAAA-MM-JJ". */
 export function aujourdhui() {
   // en-CA donne directement le format AAAA-MM-JJ
   return new Intl.DateTimeFormat("en-CA", { timeZone: TIMEZONE }).format(new Date());
 }
 
-/** "+2290197000000" → "2290197000000" pour les liens wa.me */
+/** "06 12 34 56 78" → "33612345678" pour les liens wa.me */
 export function waNumber(telephone: string) {
-  return telephone.replace(/\D/g, "");
+  return telephone.replace(/\D/g, "").replace(/^0([1-9]\d{8})$/, "33$1");
 }
 
 export function waLink(telephone: string, message: string) {

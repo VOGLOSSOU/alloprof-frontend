@@ -1,5 +1,7 @@
 "use client";
 
+import { PlanningFamille } from "@/components/planning-famille";
+
 import { useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -153,7 +155,7 @@ function VotreProfesseur({ assignation }: { assignation: AssignationClient }) {
           <div className="grid gap-0.5">
             <dt className="text-muted-foreground">Tarif</dt>
             <dd className="font-medium">
-              {formatMontant(assignation.tarifClient)} {UNITE_TARIF[assignation.uniteTarif]}
+              {formatMontant(assignation.tarifClient, assignation.devise)} {UNITE_TARIF[assignation.uniteTarif]}
             </dd>
           </div>
           <div className="grid gap-0.5">
@@ -161,6 +163,7 @@ function VotreProfesseur({ assignation }: { assignation: AssignationClient }) {
             <dd className="font-medium">{formatDate(assignation.dateDebut, "EEEE d MMMM yyyy")}</dd>
           </div>
         </dl>
+        <PlanningFamille mission={assignation} />
       </CardContent>
     </Card>
   );
@@ -276,7 +279,7 @@ export function DemandeDetail() {
     },
     {
       label: "Budget mensuel",
-      valeur: demande.budget != null ? formatMontant(demande.budget) : "Non précisé",
+      valeur: demande.budget != null ? formatMontant(demande.budget, demande.devise) : "Non précisé",
     },
     {
       label: "Professeur souhaité",

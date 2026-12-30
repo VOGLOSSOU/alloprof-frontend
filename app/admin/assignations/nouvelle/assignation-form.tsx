@@ -41,7 +41,7 @@ const montant = z
   .string()
   .trim()
   .min(1, "Montant obligatoire")
-  .refine((value) => /^\d+$/.test(value.replace(/\s/g, "")), "Saisissez un montant en chiffres");
+  .refine((value) => /^\d+(?:[.,]\d{1,2})?$/.test(value.replace(/\s/g, "").replace(",", ".")), "Saisissez un montant en chiffres");
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Date invalide");
 
@@ -61,7 +61,7 @@ const schema = z
 type Values = z.infer<typeof schema>;
 
 const UNITES: UniteTarif[] = ["SEANCE", "HEURE", "MOIS"];
-const nombre = (value: string | undefined) => Number((value ?? "").replace(/\s/g, "")) || 0;
+const nombre = (value: string | undefined) => Number((value ?? "").replace(/\s/g, "").replace(",", ".")) || 0;
 
 /** Erreurs de l'API à afficher près des créneaux plutôt qu'en haut du formulaire. */
 function estErreurPlanning(error: ApiError) {
@@ -185,15 +185,15 @@ function FormulaireAssignation({ demande, professeurId }: { demande: DemandeAdmi
           <div className="grid gap-4 sm:grid-cols-3">
             <FormField
               label="Tarif client"
-              inputMode="numeric"
-              hint={UNITE_TARIF[uniteTarif]}
+              inputMode="decimal"
+              hint={(demande.devise === "EUR" ? "€ " : "FCFA ") + UNITE_TARIF[uniteTarif]}
               error={errors.tarifClient?.message}
               {...form.register("tarifClient")}
             />
             <FormField
               label="Tarif professeur"
-              inputMode="numeric"
-              hint={UNITE_TARIF[uniteTarif]}
+              inputMode="decimal"
+              hint={(demande.devise === "EUR" ? "€ " : "FCFA ") + UNITE_TARIF[uniteTarif]}
               error={errors.tarifProf?.message}
               {...form.register("tarifProf")}
             />
@@ -206,14 +206,14 @@ function FormulaireAssignation({ demande, professeurId }: { demande: DemandeAdmi
                 )}
                 aria-live="polite"
               >
-                {formatMontant(marge)}
+                {formatMontant(marge, demande.devise)}
               </p>
               {marge < 0 && <p className="text-sm text-destructive">Le professeur est payé plus que le client ne paie.</p>}
             </div>
           </div>
           {demande.budget != null && (
             <p className="text-sm text-muted-foreground">
-              Budget mensuel indiqué par le client : {formatMontant(demande.budget)}.
+              Budget mensuel indiqué par le client : {formatMontant(demande.budget, demande.devise)}.
             </p>
           )}
         </CardContent>
@@ -335,7 +335,7 @@ export function AssignationNouvelle() {
                     ...preferencesDemande(demande.data),
                     {
                       label: "Budget mensuel",
-                      valeur: demande.data.budget != null ? formatMontant(demande.data.budget) : "Non précisé",
+                      valeur: demande.data.budget != null ? formatMontant(demande.data.budget, demande.data.devise) : "Non précisé",
                     },
                   ]}
                 />

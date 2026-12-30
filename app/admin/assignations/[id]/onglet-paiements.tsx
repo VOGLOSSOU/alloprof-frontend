@@ -26,7 +26,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 
-function CarteMontants({ titre, montants, action }: { titre: string; montants: MontantsRecap; action: React.ReactNode }) {
+function CarteMontants({ devise, titre, montants, action }: { devise: string | null; titre: string; montants: MontantsRecap; action: React.ReactNode }) {
   return (
     <Card>
       <CardHeader>
@@ -35,13 +35,13 @@ function CarteMontants({ titre, montants, action }: { titre: string; montants: M
       <CardContent className="grid gap-3">
         <dl className="grid grid-cols-2 gap-2 text-sm">
           <dt className="text-muted-foreground">Dû</dt>
-          <dd className="text-right font-medium">{formatMontant(montants.du)}</dd>
+          <dd className="text-right font-medium">{formatMontant(montants.du, devise)}</dd>
           <dt className="text-muted-foreground">Payé</dt>
-          <dd className="text-right font-medium text-green-700">{formatMontant(montants.paye)}</dd>
+          <dd className="text-right font-medium text-green-700">{formatMontant(montants.paye, devise)}</dd>
           <dt className="text-muted-foreground">En attente</dt>
-          <dd className="text-right font-medium">{formatMontant(montants.enAttente)}</dd>
+          <dd className="text-right font-medium">{formatMontant(montants.enAttente, devise)}</dd>
           <dt className="font-semibold">Reste</dt>
-          <dd className={`text-right font-semibold ${montants.reste > 0 ? "text-destructive" : ""}`}>{formatMontant(montants.reste)}</dd>
+          <dd className={`text-right font-semibold ${montants.reste > 0 ? "text-destructive" : ""}`}>{formatMontant(montants.reste, devise)}</dd>
         </dl>
         {action}
       </CardContent>
@@ -76,7 +76,7 @@ function ListePaiements({ assignationId }: { assignationId: number }) {
             <TableRow key={paiement.id}>
               <TableCell className="capitalize">{libellePeriode(paiement)}</TableCell>
               <TableCell>{SENS_PAIEMENT[paiement.sens]}</TableCell>
-              <TableCell className="text-right whitespace-nowrap">{formatMontant(paiement.montant)}</TableCell>
+              <TableCell className="text-right whitespace-nowrap">{formatMontant(paiement.montant, paiement.devise)}</TableCell>
               <TableCell className="text-muted-foreground">
                 {paiement.mode ? MODE_PAIEMENT[paiement.mode] : "-"}
                 {paiement.reference && <div className="text-xs">Réf. {paiement.reference}</div>}
@@ -102,7 +102,7 @@ function ListePaiements({ assignationId }: { assignationId: number }) {
                     <AlertDialogHeader>
                       <AlertDialogTitle>Supprimer ce paiement ?</AlertDialogTitle>
                       <AlertDialogDescription>
-                        {formatMontant(paiement.montant)}, {SENS_PAIEMENT[paiement.sens].toLowerCase()}, {libellePeriode(paiement)}. À utiliser pour corriger une erreur de saisie.
+                        {formatMontant(paiement.montant, paiement.devise)}, {SENS_PAIEMENT[paiement.sens].toLowerCase()}, {libellePeriode(paiement)}. À utiliser pour corriger une erreur de saisie.
                       </AlertDialogDescription>
                     </AlertDialogHeader>
                     <AlertDialogFooter>
@@ -154,19 +154,21 @@ export function OngletPaiements({ assignationId }: { assignationId: number }) {
           </div>
           <div className="grid gap-4 md:grid-cols-3">
             <CarteMontants
+              devise={recap.data.devise}
               titre="Client"
               montants={recap.data.client}
               action={
-                <Button onClick={() => setSaisie({ sens: "CLIENT_VERS_ADMIN", periode, montant: Math.max(0, recap.data.client.reste) })}>
+                <Button onClick={() => setSaisie({ devise: recap.data.devise, sens: "CLIENT_VERS_ADMIN", periode, montant: Math.max(0, recap.data.client.reste) })}>
                   Enregistrer un paiement client
                 </Button>
               }
             />
             <CarteMontants
+              devise={recap.data.devise}
               titre="Professeur"
               montants={recap.data.prof}
               action={
-                <Button variant="outline" onClick={() => setSaisie({ sens: "ADMIN_VERS_PROF", periode, montant: Math.max(0, recap.data.prof.reste) })}>
+                <Button variant="outline" onClick={() => setSaisie({ devise: recap.data.devise, sens: "ADMIN_VERS_PROF", periode, montant: Math.max(0, recap.data.prof.reste) })}>
                   Payer le professeur
                 </Button>
               }
@@ -176,7 +178,7 @@ export function OngletPaiements({ assignationId }: { assignationId: number }) {
                 <CardTitle className="text-base">Marge du mois</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className={`text-2xl font-semibold ${recap.data.marge < 0 ? "text-destructive" : ""}`}>{formatMontant(recap.data.marge)}</p>
+                <p className={`text-2xl font-semibold ${recap.data.marge < 0 ? "text-destructive" : ""}`}>{formatMontant(recap.data.marge, recap.data.devise)}</p>
                 <p className="text-sm text-muted-foreground">Dû par le client moins dû au professeur.</p>
               </CardContent>
             </Card>

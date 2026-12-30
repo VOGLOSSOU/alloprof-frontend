@@ -29,7 +29,7 @@ export function PaiementsListe({
         {page.data.map((paiement) => (
           <li key={paiement.id} className="flex items-start justify-between gap-3 rounded-xl border bg-card p-4">
             <div className="grid gap-0.5 text-sm">
-              <span className="text-lg font-semibold">{formatMontant(paiement.montant)}</span>
+              <span className="text-lg font-semibold">{formatMontant(paiement.montant, paiement.devise)}</span>
               <span className="capitalize">{libellePeriode(paiement)}</span>
               <span className="text-muted-foreground">
                 {[
