@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LogOutIcon, UserIcon } from "lucide-react";
+import { BookOpenIcon, LogOutIcon, UserIcon } from "lucide-react";
 import { useUser, useAuth } from "@/lib/auth";
 import { nomComplet } from "@/lib/format";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -43,6 +43,13 @@ export function UserMenu() {
             Mon compte
           </Link>
         </DropdownMenuItem>
+        <DropdownMenuItem asChild>
+          <a href="/guide" target="_blank" rel="noopener noreferrer">
+            <BookOpenIcon />
+            Guide d’utilisation
+          </a>
+        </DropdownMenuItem>
+        <DropdownMenuSeparator />
         <DropdownMenuItem
           variant="destructive"
           onSelect={() => {

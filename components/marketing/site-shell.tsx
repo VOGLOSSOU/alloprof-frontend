@@ -45,6 +45,9 @@ function SiteFooter() {
         </div>
         <nav aria-label="Plateforme" className="grid content-start gap-2 text-sm">
           <p className="font-semibold">Plateforme</p>
+          <a href="/guide" className="text-muted-foreground hover:text-foreground">
+            Guide d’utilisation
+          </a>
           {LIENS.map(({ href, label }) => (
             <Link key={href} href={href} className="text-muted-foreground hover:text-foreground">
               {label}

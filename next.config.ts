@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
+  async rewrites() {
+    return [{ source: "/guide", destination: "/guide.html" }];
+  },
   partialPrefetching: true,
   experimental: {
     // Les espaces connectés sont rendus côté client (session en localStorage, choix du brief) :
