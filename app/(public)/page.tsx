@@ -99,20 +99,20 @@ export default function AccueilPage() {
         <div>
           <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-ambre/20 px-3 py-1 text-sm font-medium">
             <span className="size-2 rounded-full bg-ambre" aria-hidden="true" />
-            Professeurs de maison, où que vous soyez
+            Cours particuliers à domicile ou en ligne
           </p>
           <h1 className="text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-            Le bon professeur de maison,{" "}
-            <span className="underline decoration-ambre decoration-[6px] underline-offset-[10px]">sans chercher.</span>
+            Le bon professeur{" "}
+            <span className="text-primary underline decoration-ambre decoration-[0.09em] underline-offset-[0.12em]">particulier</span>, sans chercher.
           </h1>
           <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-            Pour votre enfant ou pour vous-même : décrivez votre besoin, notre équipe trouve le professeur et vous
-            suivez chaque cours depuis votre téléphone.
+            Pour votre enfant ou pour vous-même, indiquez la matière, le niveau et vos disponibilités.
+            Notre équipe trouve un professeur particulier qui vous convient. Suivez ensuite chaque cours depuis votre téléphone.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-12 px-6 text-base">
               <Link href="/inscription">
-                Trouver un professeur
+                Trouver un prof particulier
                 <ArrowRightIcon />
               </Link>
             </Button>
@@ -250,13 +250,13 @@ export default function AccueilPage() {
           <Symbole taille={56} className="mb-4" />
           <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">À propos de Trouve Un Prof</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Trouver un bon professeur de maison passe souvent par le bouche-à-oreille, et ensuite il est difficile de
+            Trouver un bon professeur particulier passe souvent par le bouche-à-oreille, et ensuite il est difficile de
             savoir si les cours ont bien lieu. Trouve Un Prof prend en charge la recherche et apporte un suivi clair, pour
             que vous puissiez vous concentrer sur les progrès.
           </p>
           <Button asChild variant="outline" size="lg" className="mt-6 h-12 px-6 text-base">
             <Link href="/a-propos">
-              En savoir plus sur Trouve Un Prof
+              En savoir plus sur nous
               <ArrowRightIcon />
             </Link>
           </Button>

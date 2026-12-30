@@ -11,9 +11,9 @@ const LIENS = [
 function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border/70 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-1 px-3 sm:gap-4 sm:px-6">
         <Logo />
-        <nav aria-label="Navigation principale" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Navigation principale" className="hidden items-center gap-4 lg:flex xl:gap-7">
           {LIENS.map(({ href, label }) => (
             <Link key={href} href={href} className="text-sm font-medium text-muted-foreground hover:text-foreground">
               {label}
@@ -40,7 +40,7 @@ function SiteFooter() {
         <div className="grid content-start gap-3">
           <Logo />
           <p className="max-w-sm text-sm text-muted-foreground">
-            Des professeurs de maison pour vos enfants ou pour vous-même, et un suivi de chaque cours.
+            Trouvez un professeur particulier pour votre enfant ou pour vous-même, à domicile ou en ligne.
           </p>
         </div>
         <nav aria-label="Plateforme" className="grid content-start gap-2 text-sm">
@@ -63,7 +63,7 @@ function SiteFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto w-full max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
-          © Trouve Un Prof. Photos d&apos;illustration :{" "}
+          © Trouve Un Prof Particulier. Photos d&apos;illustration :{" "}
           <Link href="/credits" className="underline underline-offset-2 hover:text-foreground">
             crédits
           </Link>

@@ -69,7 +69,7 @@ export function DemandesList() {
           description={
             statut
               ? "Essayez un autre onglet."
-              : "Décrivez votre besoin et nous vous trouvons un professeur de maison."
+              : "Décrivez votre besoin et nous vous trouvons un professeur particulier."
           }
           action={
             !statut && (

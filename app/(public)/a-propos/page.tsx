@@ -9,7 +9,7 @@ import lyceensTableau from "@/public/images/lyceens-tableau.jpg";
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "Trouve Un Prof cherche pour vous un professeur de maison et vous permet de suivre chaque cours avec un code de présence.",
+    "Trouve Un Prof cherche pour vous un professeur particulier et vous permet de suivre chaque cours avec un code de présence.",
 };
 
 const PRINCIPES = [
@@ -75,10 +75,10 @@ export default function AProposPage() {
         <div>
           <p className="mb-4 inline-flex rounded-full bg-ambre/20 px-3 py-1 text-sm font-medium">À propos de Trouve Un Prof</p>
           <h1 className="text-4xl leading-[1.1] font-semibold tracking-tight text-balance sm:text-5xl">
-            Trouver un professeur de maison ne devrait pas être un parcours du combattant.
+            Trouver un professeur particulier ne devrait pas être un parcours du combattant.
           </h1>
           <p className="mt-6 text-lg text-muted-foreground">
-            Trouve Un Prof met en relation les familles et les adultes avec des professeurs de maison. Vous nous
+            Trouve Un Prof met en relation les familles et les adultes avec des professeurs particuliers. Vous nous
             dites ce qu&apos;il vous faut, nous cherchons, et vous gardez un œil sur chaque cours.
           </p>
         </div>

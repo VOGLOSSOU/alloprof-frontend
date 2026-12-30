@@ -17,13 +17,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   // Adresse publique du site : sert aux liens absolus de l'aperçu de partage (opengraph-image).
   metadataBase: new URL(SITE_URL),
-  applicationName: "Trouve Un Prof",
+  applicationName: "Trouve Un Prof Particulier",
   title: {
-    default: "Trouve Un Prof : professeurs de maison",
-    template: "%s · Trouve Un Prof",
+    default: "Trouve Un Prof Particulier – Cours à domicile ou en ligne",
+    template: "%s · Trouve Un Prof Particulier",
   },
   description:
-    "Décrivez votre besoin, nous trouvons le professeur de maison qu'il vous faut, et vous suivez chaque cours avec un code de présence.",
+    "Décrivez votre besoin, nous trouvons le professeur particulier qu'il vous faut, et vous suivez chaque cours avec un code de présence.",
 };
 
 export const viewport: Viewport = {

@@ -23,7 +23,7 @@ function DemandesRecentes() {
       <EmptyState
         icon={ClipboardListIcon}
         title="Aucune demande pour l'instant"
-        description="Décrivez votre besoin et nous vous trouvons un professeur de maison."
+        description="Décrivez votre besoin et nous vous trouvons un professeur particulier."
       />
     );
 
