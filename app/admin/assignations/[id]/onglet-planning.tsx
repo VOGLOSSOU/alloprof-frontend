@@ -166,6 +166,7 @@ function Conditions({ assignation }: { assignation: AssignationComplete }) {
             }}
           >
             <div className="grid gap-1.5">
+              <p className="text-sm text-muted-foreground">Les tarifs changent à partir du mois en cours. Les mois passés et les mois déjà réglés conservent leur tarif.</p>
               <Label htmlFor="uniteTarif">Unité du tarif</Label>
               <NativeSelect
                 id="uniteTarif"

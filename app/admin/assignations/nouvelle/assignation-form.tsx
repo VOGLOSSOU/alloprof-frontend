@@ -65,7 +65,7 @@ const nombre = (value: string | undefined) => Number((value ?? "").replace(/\s/g
 
 /** Erreurs de l'API à afficher près des créneaux plutôt qu'en haut du formulaire. */
 function estErreurPlanning(error: ApiError) {
-  return /Creneaux qui se chevauchent|deja cours/i.test(error.message);
+  return error.code === "CONFLIT_PLANNING";
 }
 
 function FormulaireAssignation({ demande, professeurId }: { demande: DemandeAdminDetail; professeurId: number }) {

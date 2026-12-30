@@ -22,7 +22,7 @@ import { cn } from "@/lib/utils";
 export function lienNotification(notification: Notification, role: Role) {
   const data = notification.data ?? {};
   if (role === "ADMIN") {
-    if (notification.type === "SEANCE_BLOQUEE" && data.assignationId) return `/admin/assignations/${data.assignationId}`;
+    if (notification.type === "SEANCE_BLOQUEE" && data.assignationId) return `/admin/assignations/${data.assignationId}?onglet=seances`;
     return data.demandeId ? `/admin/demandes/${data.demandeId}` : "/admin";
   }
   if (role === "PROFESSEUR") return notification.type === "PAIEMENT_RECU" ? "/prof/paiements" : "/prof/missions";
@@ -87,7 +87,12 @@ export function NotificationsBell() {
                 }}
               >
                 <span className={cn("flex w-full items-start gap-2 text-sm", !notification.luLe && "font-semibold")}>
-                  {!notification.luLe && <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-label="Non lue" />}
+                  {!notification.luLe && (
+                    <>
+                      <span className="mt-1.5 size-2 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                      <span className="sr-only">Non lue : </span>
+                    </>
+                  )}
                   {notification.titre}
                 </span>
                 {notification.message && <span className="text-xs text-muted-foreground">{notification.message}</span>}

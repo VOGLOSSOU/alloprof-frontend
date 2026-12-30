@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Providers } from "@/components/providers";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,7 +16,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   // Adresse publique du site : sert aux liens absolus de l'aperçu de partage (opengraph-image).
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://trouveunprof.com"),
+  metadataBase: new URL(SITE_URL),
   applicationName: "Trouve Un Prof",
   title: {
     default: "Trouve Un Prof : professeurs de maison",

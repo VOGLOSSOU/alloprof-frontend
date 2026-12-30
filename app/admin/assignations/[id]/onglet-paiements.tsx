@@ -186,7 +186,7 @@ export function OngletPaiements({ assignationId }: { assignationId: number }) {
             prerempli={saisie}
             avertissement={
               saisie?.sens === "ADMIN_VERS_PROF" && !recap.data.moisComplet
-                ? "Le mois n'est pas terminé ou des séances sont encore prévues : le montant dû peut encore changer."
+                ? "Seul un paiement en attente est possible. Le règlement nécessite un mois terminé sans séance encore prévue."
                 : null
             }
             onClose={() => setSaisie(null)}

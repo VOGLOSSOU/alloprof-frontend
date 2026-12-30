@@ -8,10 +8,11 @@ import { STATUT_ASSIGNATION, UNITE_TARIF } from "@/lib/labels";
 import { formatDate, formatMontant, nomComplet } from "@/lib/format";
 import { urlAvec } from "@/lib/url";
 import type { StatutAssignation } from "@/lib/types";
-import { useAdminAssignations } from "@/hooks/use-admin";
+import { useAdminAssignations, useAdminProfesseurs } from "@/hooks/use-admin";
 import { Pager } from "@/components/pager";
 import { StatutBadge } from "@/components/statut-badge";
 import { EmptyState, ErrorState, ListSkeleton } from "@/components/states";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -26,23 +27,42 @@ export function AssignationsTable() {
   const statut: StatutAssignation | undefined =
     brut === TOUTES ? undefined : brut && brut in STATUT_ASSIGNATION ? (brut as StatutAssignation) : "ACTIVE";
   const page = Math.max(1, Number(searchParams.get("page")) || 1);
-  const query = useAdminAssignations({ statut, page, limit: 20 });
+  const professeurId = Number(searchParams.get("professeurId")) || undefined;
+  const query = useAdminAssignations({ statut, professeurId, page, limit: 20 });
+  // Filtre par prof : liste triée par nom (100 maximum, l'API ne va pas au-delà par page).
+  const profs = useAdminProfesseurs({ limit: 100 });
 
   return (
     <div className="grid gap-4">
-      <Tabs
-        value={statut ?? TOUTES}
-        onValueChange={(value) => router.replace(urlAvec(BASE, searchParams, { statut: value === "ACTIVE" ? null : value }), { scroll: false })}
-      >
-        <TabsList>
-          {(Object.keys(STATUT_ASSIGNATION) as StatutAssignation[]).map((s) => (
-            <TabsTrigger key={s} value={s}>
-              {STATUT_ASSIGNATION[s].label}
-            </TabsTrigger>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <Tabs
+          value={statut ?? TOUTES}
+          onValueChange={(value) => router.replace(urlAvec(BASE, searchParams, { statut: value === "ACTIVE" ? null : value }), { scroll: false })}
+        >
+          <TabsList>
+            {(Object.keys(STATUT_ASSIGNATION) as StatutAssignation[]).map((s) => (
+              <TabsTrigger key={s} value={s}>
+                {STATUT_ASSIGNATION[s].label}
+              </TabsTrigger>
+            ))}
+            <TabsTrigger value={TOUTES}>Toutes</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <NativeSelect
+          aria-label="Filtrer par professeur"
+          value={professeurId ?? ""}
+          onChange={(event) =>
+            router.replace(urlAvec(BASE, searchParams, { professeurId: event.target.value || null }), { scroll: false })
+          }
+        >
+          <NativeSelectOption value="">Tous les professeurs</NativeSelectOption>
+          {profs.data?.data.map((prof) => (
+            <NativeSelectOption key={prof.userId} value={prof.userId}>
+              {nomComplet(prof.user)}
+            </NativeSelectOption>
           ))}
-          <TabsTrigger value={TOUTES}>Toutes</TabsTrigger>
-        </TabsList>
-      </Tabs>
+        </NativeSelect>
+      </div>
 
       {query.isPending ? (
         <ListSkeleton count={5} className="h-12" />

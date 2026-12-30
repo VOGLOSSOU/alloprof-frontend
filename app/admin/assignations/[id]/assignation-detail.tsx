@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 import { ArrowLeftIcon } from "lucide-react";
 import { ApiError } from "@/lib/api";
 import { matieresDemande } from "@/lib/demande";
@@ -21,6 +21,9 @@ export function AssignationDetail() {
   const params = useParams<{ id: string }>();
   const id = Number(params.id);
   const query = useAdminAssignation(id);
+  // ?onglet=seances : ouvert depuis la notification « séance bloquée ».
+  const onglet = useSearchParams().get("onglet");
+  const ongletInitial = onglet === "seances" || onglet === "paiements" ? onglet : "planning";
 
   if (!Number.isInteger(id) || id <= 0 || (query.error instanceof ApiError && query.error.status === 404)) {
     return <EmptyState title="Assignation introuvable" />;
@@ -59,7 +62,7 @@ export function AssignationDetail() {
         </div>
       </div>
 
-      <Tabs defaultValue="planning">
+      <Tabs defaultValue={ongletInitial}>
         <TabsList>
           <TabsTrigger value="planning">Planning</TabsTrigger>
           <TabsTrigger value="seances">Séances</TabsTrigger>

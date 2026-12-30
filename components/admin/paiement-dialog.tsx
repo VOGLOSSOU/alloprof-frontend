@@ -68,8 +68,9 @@ function FormulairePaiement({
 }) {
   const enregistrer = useEnregistrerPaiement();
   const [montant, setMontant] = useState(prerempli.montant > 0 ? String(prerempli.montant) : "");
-  const [statut, setStatut] = useState<StatutPaiement>("PAYE");
-  const [mode, setMode] = useState<ModePaiement | "">("MOBILE_MONEY");
+  const [statut, setStatut] = useState<StatutPaiement>(avertissement ? "EN_ATTENTE" : "PAYE");
+  // Pas de mode imposé : les moyens de paiement dépendent du pays (à préciser par l'admin).
+  const [mode, setMode] = useState<ModePaiement | "">("");
   const [reference, setReference] = useState("");
   const [commentaire, setCommentaire] = useState("");
 
@@ -110,7 +111,7 @@ function FormulairePaiement({
         <div className="grid gap-1.5">
           <Label htmlFor="statut">Statut</Label>
           <NativeSelect id="statut" value={statut} onChange={(e) => setStatut(e.target.value as StatutPaiement)}>
-            <NativeSelectOption value="PAYE">Payé</NativeSelectOption>
+            <NativeSelectOption disabled={Boolean(avertissement)} value="PAYE">Payé</NativeSelectOption>
             <NativeSelectOption value="EN_ATTENTE">En attente</NativeSelectOption>
           </NativeSelect>
         </div>

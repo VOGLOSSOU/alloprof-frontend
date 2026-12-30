@@ -44,7 +44,7 @@ function SeanceAdminCarte({ seance }: { seance: SeanceAdmin }) {
             if (motif.trim()) changer("ANNULEE", { motifAnnulation: motif.trim() });
           }}
         >
-          <Input autoFocus placeholder="Motif de l'annulation" value={motif} onChange={(e) => setMotif(e.target.value)} className="min-w-48 flex-1" />
+          <Input autoFocus aria-label="Motif de l'annulation" placeholder="Motif de l'annulation" value={motif} onChange={(e) => setMotif(e.target.value)} className="min-w-48 flex-1" />
           <Button type="submit" size="sm" variant="destructive" disabled={!motif.trim() || corriger.isPending}>
             {corriger.isPending && <Loader2Icon className="animate-spin" />}
             Annuler la séance

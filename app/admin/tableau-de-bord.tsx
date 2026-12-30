@@ -35,14 +35,12 @@ function Compteur({ href, label, valeur, icon: Icon, accent }: { href: string; l
   );
 }
 
-/** Profs qui n'ont pas encore activé leur compte (compte sur les 100 premiers). */
+/** Nombre de profs qui n'ont pas encore activé leur compte. */
 function useInvitationsEnAttente() {
   return useQuery({
     queryKey: ["admin", "professeurs", "invitations-en-attente"],
-    queryFn: async ({ signal }) => {
-      const page = await api.get<Paginated<ProfesseurListe>>("/admin/professeurs", { limit: 100 }, signal);
-      return page.data.filter((p) => Number(p.user.compteActive) === 0).length;
-    },
+    queryFn: async ({ signal }) =>
+      (await api.get<Paginated<ProfesseurListe>>("/admin/professeurs", { compteActive: 0, limit: 1 }, signal)).total,
   });
 }
 

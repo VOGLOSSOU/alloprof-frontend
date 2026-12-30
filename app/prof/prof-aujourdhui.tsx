@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { CheckCircle2Icon, Loader2Icon, LockIcon, MapPinIcon, PhoneIcon, SunIcon } from "lucide-react";
 import { ApiError } from "@/lib/api";
 import { useUser } from "@/lib/auth";
@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 function SaisieCode({ seance }: { seance: SeanceProf }) {
   const [code, setCode] = useState("");
+  const champ = useRef<HTMLInputElement>(null);
   const valider = useValiderSeance();
   const bloquee = seance.tentativesEchouees >= MAX_TENTATIVES;
 
@@ -34,7 +35,17 @@ function SaisieCode({ seance }: { seance: SeanceProf }) {
   }
 
   const erreur = valider.error instanceof ApiError ? valider.error.message : valider.error ? "Une erreur est survenue" : null;
-  const envoyer = (valeur: string) => valider.mutate({ id: seance.id, code: valeur }, { onError: () => setCode("") });
+  const envoyer = (valeur: string) =>
+    valider.mutate(
+      { id: seance.id, code: valeur },
+      {
+        onError: () => {
+          setCode("");
+          // Le champ garde le focus pour retaper le code sans recliquer.
+          window.setTimeout(() => champ.current?.focus());
+        },
+      },
+    );
 
   return (
     <form
@@ -54,6 +65,7 @@ function SaisieCode({ seance }: { seance: SeanceProf }) {
         Code du client
       </label>
       <Input
+        ref={champ}
         id={`code-${seance.id}`}
         value={code}
         onChange={(event) => {
@@ -65,11 +77,16 @@ function SaisieCode({ seance }: { seance: SeanceProf }) {
         autoComplete="off"
         maxLength={6}
         placeholder="••••••"
-        disabled={valider.isPending}
+        readOnly={valider.isPending}
         aria-invalid={erreur ? true : undefined}
+        aria-describedby={erreur ? `code-${seance.id}-erreur` : undefined}
         className="h-14 text-center font-mono text-3xl tracking-[0.5em] md:text-3xl"
       />
-      {erreur && <p className="text-sm font-medium text-destructive">{erreur}</p>}
+      {erreur && (
+        <p id={`code-${seance.id}-erreur`} className="text-sm font-medium text-destructive">
+          {erreur}
+        </p>
+      )}
       <Button type="submit" size="lg" className="h-11" disabled={code.length !== 6 || valider.isPending}>
         {valider.isPending && <Loader2Icon className="animate-spin" />}
         Valider ma présence
